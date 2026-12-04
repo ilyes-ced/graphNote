@@ -39,7 +39,6 @@
 
         https://lh3.googleusercontent.com/grass-cs/ACvplmMrzy_poFPZl8UUQ7nzUlA7lm9ughQcT_1JBaW6EesSIEGguRr0AqPJtpe22fqPiUoFc127L5Tp6aRbuIQDIaKwPEtyp7LlHK5WzfTGS_5fOpqauclmEA7K_ecuRkcfE0CB_NKK=w426-h240-k-no
         ```
-    - [ ] add and test other file types too
 - [ ] redo + undo (or git versioning system/actions systems where each action is recorded: adding a node, editing a node, deleting a node . . . . .)
     - [ ] fix:
         - [x] updatePosition (when letting go 2 different positions are recorded)
@@ -47,6 +46,8 @@
         - [x] updateTask (does nothing)
         - [x] reorderTasks (does nothing)
         - [ ] editable Title (on column and TODO), works on COlumn but not on TODO
+          - [x] redo works
+          - [ ] undo doesnt work
     - [ ] not done yet:
         - [x] newNode
         - [x] newImageNode
@@ -60,7 +61,7 @@
 - [x] youtube videos not working ==> download them with yt-dlp and display them as video (they work on electron as embedded)
 - [x] taskLists when writing in one of them they always start writing in another one, the same between them all (started when switching to electron)
 - [x] reset viewport data on board change (reset x,y , not zoom)
-- [ ] maybe dont delete (from memory/store) other used boards when changing (because when going back it causes a refresh (bad UX))
+- [x] maybe dont delete (from memory/store) other used boards when changing (because when going back it causes a refresh (bad UX))
 - [x] copy pasting nodes when focused on text pastes both on text and on nodes
 - [x] improve image loading performance
 - [x] make the height multiples of 10
@@ -68,7 +69,7 @@
     - [ ] the padding is on top and left, when writing or changing the content the node content keeps jumping up and down
 - [x] when a board or column is deleted, in nodes.json delete their object
 - [x] when deleting nodes, if they have resources (images, files . . .) delete them 
-  - [ ] a better option might be to give the user a purge options, keep those resources as backup incase they are needed but give the user a button to delete all unused resources, easier and safer
+  - [x] a better option might be to give the user a purge options, keep those resources as backup incase they are needed but give the user a button to delete all unused resources, easier and safer
 - [x] when deleting nodes the styles sidebar should be hidden
 - [x] when adding new images, increase thier z index
 - [x] Url node: when url is blank allow user to write it down
@@ -131,7 +132,7 @@
 - [x] Url node: make it clear when a video is already downloaded
 - [x] Url node: add ability to delete video file
 - [x] Arrow logic: copy from reactFlow or leaderLine
-- [ ] pasting url to canvas create a Url node
+- [x] pasting url to canvas create a Url node
 - [x] pdf: might be better to use the systen default pdf reader
 - [x] Notes: add URLs
 - [ ] scrape reddit posts data (title, images ...)
@@ -144,6 +145,7 @@
   - [x] when a vid is cached play it locally not from youtube
   - [x] fix the download notification
 - [ ] creating URL node from Note node create an unexpected image node with th html of the url as its content
+  - [ ] because when pasting url in the note node a URL node is created by the note node and by eventhandler handlign the pasted url
 - [ ] fullscreen node viewer doesnt update the text
 - [x] Url node description: 
   - [x] description doesnt appear when you transfrom from note node
@@ -157,6 +159,10 @@
   - [ ] when a node is deleted delete all related Edges (or let it clear along side purging resource, or just give it new coordinates without deleting it but this is a lazy solution)
   - [x] wierd behaviour with child nodes and tierlist nodes (might need to restrict targets to nodes only)
 - [ ] reddit URLs dont get any metadata
+- [ ] copying text sometimes ruins the format of the tiptap json stored, if they contain special symbols like ' " ` maybe even {}
+- [ ] refactoring the update.ts logic
+  - [ ] reimplement the redo/undo system
+  - [ ] refactor into smaller files
 
 
 

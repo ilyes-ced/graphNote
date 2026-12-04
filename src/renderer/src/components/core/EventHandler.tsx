@@ -1,9 +1,10 @@
-import { onMount, onCleanup, Show, createSignal } from "solid-js"
+import { onMount, onCleanup, Show, createSignal, JSX } from "solid-js"
 import { setStore, store } from "../../shared/store"
 import { NodeUnion } from "../../types"
 import { getBoardBgColor, getBoardGridColor, isTextInputFocused, recieveDragNDropFile, recieveDragNDropFileTierlist } from "../../shared/utils"
 import {
 	addNode,
+	columnToBoard,
 	findNodeById,
 	generateNewId,
 	getActiveBoardId,
@@ -12,7 +13,9 @@ import {
 	newNoteNode,
 	newUrlNode,
 	removeNodeById,
-	updateBoardStyles
+	updateBoardStyles,
+	updateURL,
+	updateUrlThumb
 } from "../../shared/update"
 import { redo, undo } from "../../shared/actions"
 import { AiFillCaretRight } from 'solid-icons/ai'
@@ -49,9 +52,12 @@ function isTextLikeElementFocused(): boolean {
 	while (el) {
 		if (el instanceof HTMLInputElement) return !el.readOnly && !el.disabled
 		if (el instanceof HTMLTextAreaElement) return !el.readOnly && !el.disabled
+		if (el instanceof HTMLElement) {
+			if (el.classList.contains("ProseMirror")) return el.isContentEditable
 
-		if (el instanceof HTMLElement && (el.isContentEditable || el.getAttribute("contenteditable") === "true")) {
-			return true
+			if (el.isContentEditable || el.getAttribute("contenteditable") === "true") {
+				return true
+			}
 		}
 
 		el = el.parentElement
@@ -325,7 +331,11 @@ export default (props: any) => {
 												console.log(res)
 											}
 										})
-									} else if (isUrl(content)) {
+									} else if (isUrl(content) && isTextLikeElementFocused()) {
+										//TODO here pasting text in note nodes triggers this even tho it shoudlnt 
+										console.log("KKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKK")
+										console.log(isTextLikeElementFocused())
+										console.log("KKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKK")
 										newUrlNode(content, mousePos.x / store.viewport.scale, mousePos.y / store.viewport.scale)
 									} else {
 										//? string could be a local file path
@@ -340,6 +350,9 @@ export default (props: any) => {
 											}
 										} else {
 											//TODO: is text create a note node
+											console.log("KKKKKKKKKKKHHHHHHHHFFFFFFFFFFFFFFFFFFFFFFFF")
+											console.log(isTextLikeElementFocused())
+											console.log("KKKKKKKKKKKHHHHHHHHFFFFFFFFFFFFFFFFFFFFFFFF")
 											newNoteNode(content, mousePos.x / store.viewport.scale, mousePos.y / store.viewport.scale)
 										}
 									}
@@ -551,7 +564,6 @@ export default (props: any) => {
 			<div
 				class="z-10000 absolute top-0 left-0 size-full"
 				onClick={() => {
-					console.log("*888888888888")
 					setBgPicker(false)
 				}}
 				style={{
@@ -704,7 +716,7 @@ export default (props: any) => {
 						{extraOptions()}
 					</div>
 				</div>
-			</Show>
+			</Show>3
 			{props.children}
 		</div>
 	)
@@ -730,76 +742,104 @@ const extraOptions = () => {
 	const selectedNodes = store.nodes[getActiveBoardId()].filter((user) => selected.has(user.id))
 	if (selectedNodes.length > 0) {
 		if (selectedNodes.every((node) => node.type === selectedNodes[0].type)) {
-			//return (
-			//	<div>
-			//		<div class="border-b-2 border-border my-2"></div>
-			//		{Option(`options for ${selectedNodes[0].type} nodes`)}
-			//	</div>
-			//)
+			const exclusiveOptions = () => {
+				switch (selectedNodes[0].type) {
+					case "Note":
+						break
+					case "Comment":
+						break
+					case "Todo":
+						break
+					case "Table":
+						break
+					case "Url":
+						return (
+							<div>
+								{Option(`Copy URL`, () => {
+									//TODO: only takes the first selected node, not all of them
+									// not sure how it works now
+									selectedNodes.forEach((node) => {
+										navigator.clipboard.writeText(node.url)
+										setStore("contextMenuModal", false)
+									})
+								})}
+								{Option(`Replace thumbnail`, async () => {
+									const path = await window.api.selectFile()
+									selectedNodes.forEach(async (node) => {
+										updateUrlThumb(node.id, path)
+									})
+									setStore("contextMenuModal", false)
 
-			//? this node type options
-			console.log(selectedNodes[0])
-			console.log(selectedNodes[0].type)
-			switch (selectedNodes[0].type) {
-				case "Note":
-					break
-				case "Comment":
-					break
-				case "Todo":
-					break
-				case "Table":
-					break
-				case "Url":
-					return (
-						<div>
-							<div class="border-b-2 border-border my-2"></div>
-							{Option(`Copy URL`, () => {
-								navigator.clipboard.writeText(selectedNodes[0].url)
-								setStore("contextMenuModal", false)
-							})}
-						</div>
-					)
-					break
-				case "Activity":
-					break
-				case "Arrow":
-					break
-				case "Board":
-					break
-				case "Column":
-					break
-				case "Color":
-					break
-				case "Image":
-					break
-
-				default:
-					//TODO: make it available for all nodes
-					return (
-						<div>
-							<div class="border-b-2 border-border my-2"></div>
-							{Option(`Delete Node`, () => {
-								removeNodeById(selectedNodes[0].id)
-							})}
-						</div>
-					)
+								})}
+								{Option(`Restore Url thumbnail`, () => {
+									selectedNodes.forEach((node) => {
+										updateUrlThumb(node.id, null)
+										setStore("contextMenuModal", false)
+									})
+								})}
+							</div>
+						)
+						break
+					case "Activity":
+						break
+					case "Arrow":
+						break
+					case "Board":
+						break
+					case "Column":
+						return (
+							<div>
+								{Option(`Convert to board`, () => {
+									selectedNodes.forEach((node) => {
+										columnToBoard(node.id)
+									})
+								})}
+							</div>
+						)
+						break
+					case "Color":
+						break
+					case "Image":
+						break
+					case "Document":
+						{ Option(`Download`, () => { }) }
+						{ Option(`Copy file path`, () => { }) }
+						break
+					default:
+						return null
+				}
 			}
+			return (
+				<>
+					<div class="border-b-2 border-border my-2"></div>
+					{exclusiveOptions()}
+					{Option(`Delete Node`, () => {
+						removeNodeById(selectedNodes[0].id)
+					})}
+				</>
+			)
 		} else {
 			//? all node types options
 			return (
 				<div>
 					<div class="border-b-2 border-border my-2"></div>
-					{Option(`options for all noddes`)}
+					{Option(`Delete Nodes`, () => { removeNodeById(selectedNodes[0].id) })}
+					{Option(`Copy Nodes`, () => { })}
+					{Option(`Duplicate Nodes`, () => { })}
+					{Option(`Move nodes to board`, () => { }, <AiFillCaretRight class="text-sm opacity-70" />)}
 				</div>
 			)
 		}
 	}
 }
 
-const Option = (text: string, func: Function = () => { }) => {
+const Option = (text: string, func: Function = () => { }, icon?: JSX.Element) => {
 	return (
 		<button class="w-full px-3 py-2 text-left hover:bg-background flex items-stretch gap-3 cursor-pointer" onclick={() => { func() }}>
-			<div class="flex items-center">{text}</div>
+			<div class="flex items-center justify-between w-full">
+				<div class="flex items-center">{text}</div>
+				{icon}
+			</div>
 		</button >
 	)
 }

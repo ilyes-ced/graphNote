@@ -79,6 +79,7 @@ interface Url extends Node, ChildNode {
 	url: string
 	showDescription: boolean
 	description: string
+	thumbnailImg?: string
 }
 interface Todo extends Node, ChildNode {
 	title?: string

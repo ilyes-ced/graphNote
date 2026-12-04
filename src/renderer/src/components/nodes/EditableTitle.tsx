@@ -58,7 +58,8 @@ export default (props: { nodeId: string; title: string }) => {
 			onInput={handleInput}
 			onKeyDown={handleKeyDown}
 		>
-			{untrack(() => props.title)}
+			{/*untrack(() => props.title)*/}
+			{props.title}
 		</div>
 	)
 }

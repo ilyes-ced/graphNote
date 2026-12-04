@@ -8,6 +8,7 @@ import { store } from "../../shared/store"
 import Editor from "./Editor"
 import "@videojs/html/video/player"
 import "@videojs/html/video/skin"
+import { readImage } from "../../shared/utils"
 
 type UrlProps = Url & {
 	is_child?: boolean
@@ -120,11 +121,16 @@ export default (node: UrlProps) => {
 	const fetchMetaData = (firstTime?: boolean) => {
 		// Defer to next microtask to avoid blocking render
 		queueMicrotask(() => {
-			getMetaData(node.url).then((res) => {
+			getMetaData(node.url).then(async (res) => {
 				if (res) {
 					console.log(res)
 					setMetaData(res)
-					setImageFromArrayBuffer(res.image, "image")
+					if (node.thumbnailImg) {
+						//! use the thumbnail image
+						setSrcImage(await readImage(node.thumbnailImg))
+					} else {
+						setImageFromArrayBuffer(res.image, "image")
+					}
 					setImageFromArrayBuffer(res.favicon, "favicon")
 					if (firstTime || !node.description) {
 						updateNodeDesc(node.id, JSON.stringify({
@@ -171,6 +177,17 @@ export default (node: UrlProps) => {
 		fetchMetaData(prev === "")
 		checkCache()
 	}, { defer: true }))
+
+	createEffect(on(() => node.thumbnailImg, async (thumbnailImg) => {
+		if (!thumbnailImg) {
+			setImageFromArrayBuffer(metaData().image, "image")
+		} else {
+			setSrcImage(await readImage(thumbnailImg))
+		}
+	}, { defer: true }))
+
+
+
 
 	const transformUrl = (e: any) => {
 		const input = e.target as HTMLInputElement

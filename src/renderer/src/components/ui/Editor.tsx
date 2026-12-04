@@ -161,7 +161,7 @@ export const Editor = (
             const urlRegex = /^(https?:\/\/[^\s]+)$/
             if (urlRegex.test(text)) {
                 changeToUrlNode(node.id, text)
-                setNodeUrl(node.id, text)
+                // setNodeUrl(node.id, text)
             } else {
                 updateText(JSON.stringify(editor.getJSON()), node.id)
             }

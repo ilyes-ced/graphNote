@@ -158,6 +158,43 @@ const updateURL = (nodeId: string, newValue: string) => {
 	}
 }
 
+
+const changeToUrlNode = (nodeId: string, url: string) => {
+	for (const [parentId, nodeList] of Object.entries(store.nodes)) {
+		const index = nodeList.findIndex((n) => n.id === nodeId)
+		if (index !== -1) {
+			setStore("nodes", parentId, index, (oldNote) => ({
+				...oldNote,
+				type: NodeType.Url,
+				url: url
+			}))
+			break
+		}
+	}
+	saveChanges()
+}
+
+const updateUrlThumb = (nodeId: string, imgPath: string) => {
+	for (const [parentId, nodeList] of Object.entries(store.nodes)) {
+		const index = nodeList.findIndex((n) => n.id === nodeId)
+		if (index !== -1) {
+			setStore("nodes", parentId, index, "thumbnailImg", imgPath)
+			saveChanges()
+
+			return {
+				undo() {
+					setStore("nodes", parentId, index, "thumbnailImg", null)
+					saveChanges()
+				},
+				redo() {
+					setStore("nodes", parentId, index, "thumbnailImg", imgPath)
+					saveChanges()
+				}
+			}
+		}
+	}
+}
+
 const getActiveBoardId = (): string => {
 	return store.activeBoards[store.activeBoards.length - 1].id
 }
@@ -923,22 +960,13 @@ const unsetStripColor = () => {
 	saveChanges()
 }
 
-const changeToUrlNode = (nodeId: string, url: string) => {
-	for (const [parentId, nodeList] of Object.entries(store.nodes)) {
-		const index = nodeList.findIndex((n) => n.id === nodeId)
-		if (index !== -1) {
-			setStore("nodes", parentId, index, (oldNote) => ({
-				...oldNote,
-				type: NodeType.Url,
-				url: url
-			}))
-			break
-		}
-	}
-	saveChanges()
-}
 
 const updateNodeTitle = (nodeId: string, newValue: string) => {
+	console.log("|||||||||||||||||||||||||||updateNodeTitle")
+	console.log("|||||||||||||||||||||||||||updateNodeTitle")
+	console.log(nodeId, newValue)
+	console.log("|||||||||||||||||||||||||||updateNodeTitle")
+	console.log("|||||||||||||||||||||||||||updateNodeTitle")
 	for (const [parentId, nodeList] of Object.entries(store.nodes)) {
 		const index = nodeList.findIndex((n) => n.id === nodeId)
 		if (index !== -1) {
@@ -949,10 +977,14 @@ const updateNodeTitle = (nodeId: string, newValue: string) => {
 
 			return {
 				undo() {
+					console.log("IIIIIIIIIIIIIIIIIIIIIIIIIIIIIII oldTitle")
+					console.log(oldTitle)
 					setStore("nodes", parentId, index, "title", oldTitle)
 					saveChanges()
 				},
 				redo() {
+					console.log("IIIIIIIIIIIIIIIIIIIIIIIIIIIIIII newValue")
+					console.log(newValue)
 					setStore("nodes", parentId, index, "title", newValue)
 					saveChanges()
 				}
@@ -1168,8 +1200,6 @@ const tierListAddImg = (nodeId: string, rowId: number, imgPath: string) => {
 	}
 }
 
-
-
 const clone = <T,>(x: T): T => structuredClone(unwrap(x))
 
 const setTiers = (nodeId: string, tiers: Tier[]) => {
@@ -1186,15 +1216,45 @@ const setTiers = (nodeId: string, tiers: Tier[]) => {
 	}
 }
 
-
-
-
-
-
 function updateEdge(id: string, patch: Partial<Edge>) {
 	const board = store.activeBoards.at(-1)?.id ?? "home"
 	setStore("edges", board, (e: Edge) => e.id === id, patch)
 	saveChanges()
+}
+
+
+function columnToBoard(id: string) {
+	for (const [parentId, nodeList] of Object.entries(store.nodes)) {
+		const index = nodeList.findIndex((n) => n.id === id)
+		if (index === -1) continue
+
+		setStore("nodes", parentId, index, (oldNode) => ({
+			...oldNode,
+			type: NodeType.Board,
+			icon_path: ""
+		}))
+
+		saveChanges()
+
+		return {
+			undo() {
+				setStore("nodes", parentId, index, (oldNode) => ({
+					...oldNode,
+					type: NodeType.Column,
+					icon_path: null
+				}))
+				saveChanges()
+			},
+			redo() {
+				setStore("nodes", parentId, index, (oldNode) => ({
+					...oldNode,
+					type: NodeType.Board,
+					icon_path: ""
+				}))
+				saveChanges()
+			}
+		}
+	}
 }
 
 // export {
@@ -1228,7 +1288,8 @@ function updateEdge(id: string, patch: Partial<Edge>) {
 const wrappedUpdateNote = actionsMiddleware(updateNote)
 const wrappedToggleTitle = actionsMiddleware(toggleTitle)
 const wrappedToggleDesc = actionsMiddleware(toggleDesc)
-const wrappedupdateURL = actionsMiddleware(updateURL)
+const wrappedUpdateURL = actionsMiddleware(updateURL)
+const wrappedUpdateUrlThumb = actionsMiddleware(updateUrlThumb)
 const wrappedUpdateZIndex = actionsMiddleware(updateZIndex)
 const wrappedUpdatePosition = actionsMiddleware(updatePosition)
 const wrappedIncrementSelectedNodesPositions = actionsMiddleware(incrementSelectedNodesPositions)
@@ -1255,13 +1316,15 @@ const wrappedNewDocumentNode = actionsMiddleware(newDocumentNode)
 const wrappedUpdateBoardStyles = actionsMiddleware(updateBoardStyles)
 const wrappedUpdateImgPath = actionsMiddleware(updateImgPath)
 const wrappedTierListAddImg = actionsMiddleware(tierListAddImg)
+const wrappedColumnToBoard = actionsMiddleware(columnToBoard)
 
 
 export {
 	wrappedUpdateNote as updateNote,
 	wrappedToggleTitle as toggleTitle,
 	wrappedToggleDesc as toggleDesc,
-	wrappedupdateURL as updateURL,
+	wrappedUpdateURL as updateURL,
+	wrappedUpdateUrlThumb as updateUrlThumb,
 	wrappedUpdateZIndex as updateZIndex,
 	wrappedUpdatePosition as updatePosition,
 	updateMovingPosition,
@@ -1292,5 +1355,6 @@ export {
 	wrappedUpdateBoardStyles as updateBoardStyles,
 	wrappedUpdateImgPath as updateImgPath,
 	wrappedTierListAddImg as tierListAddImg,
+	wrappedColumnToBoard as columnToBoard,
 	setTiers, clone, updateEdge
 }

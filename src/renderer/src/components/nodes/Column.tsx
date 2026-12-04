@@ -11,19 +11,10 @@ import Image from "../nodes/Image"
 import NodeWrapper from "../core/NodeWrapper"
 import Color from "../nodes/Color"
 import Activity from "../nodes/Activity"
-import { updateNodeTitle } from "../../shared/update"
-import { debounce } from "../../shared/utils"
 import Document from "../nodes/Document"
 import EditableTitle from "./EditableTitle"
 
 export default (node: Column) => {
-	let editableDiv!: HTMLDivElement
-
-	const updateTitle = debounce((newValue: string) => {
-		console.log("Debounced update:", newValue)
-		updateNodeTitle(node.id, newValue)
-	}, 300)
-
 	return (
 		<div class="content flex flex-col p-2">
 			<div
