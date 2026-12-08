@@ -606,7 +606,6 @@ const generateNewNode = (type: NodeType, x: number, y: number): NodeUnion => {
 			return {
 				...base,
 				title: "New Board",
-				icon_path: ""
 			} satisfies Board
 
 		case NodeType.Column:
@@ -1216,16 +1215,16 @@ const setTiers = (nodeId: string, tiers: Tier[]) => {
 	}
 }
 
-function updateEdge(id: string, patch: Partial<Edge>) {
+function updateEdge(nodeId: string, patch: Partial<Edge>) {
 	const board = store.activeBoards.at(-1)?.id ?? "home"
-	setStore("edges", board, (e: Edge) => e.id === id, patch)
+	setStore("edges", board, (e: Edge) => e.id === nodeId, patch)
 	saveChanges()
 }
 
 
-function columnToBoard(id: string) {
+function columnToBoard(nodeId: string) {
 	for (const [parentId, nodeList] of Object.entries(store.nodes)) {
-		const index = nodeList.findIndex((n) => n.id === id)
+		const index = nodeList.findIndex((n) => n.id === nodeId)
 		if (index === -1) continue
 
 		setStore("nodes", parentId, index, (oldNode) => ({
@@ -1252,6 +1251,50 @@ function columnToBoard(id: string) {
 					icon_path: ""
 				}))
 				saveChanges()
+			}
+		}
+	}
+}
+
+
+function updateBoardImg(nodeId: string, imgPath: string) {
+	for (const [parentId, nodeList] of Object.entries(store.nodes)) {
+		const index = nodeList.findIndex((n) => n.id === nodeId)
+		if (index !== -1) {
+			setStore("nodes", parentId, index, "img", imgPath)
+			saveChanges()
+
+			return {
+				undo() {
+					setStore("nodes", parentId, index, "img", null)
+					saveChanges()
+				},
+				redo() {
+					setStore("nodes", parentId, index, "img", imgPath)
+					saveChanges()
+				}
+			}
+		}
+	}
+}
+
+
+function updateBoardIcon(nodeId: string, iconName: string) {
+	for (const [parentId, nodeList] of Object.entries(store.nodes)) {
+		const index = nodeList.findIndex((n) => n.id === nodeId)
+		if (index !== -1) {
+			setStore("nodes", parentId, index, "icon", iconName)
+			saveChanges()
+
+			return {
+				undo() {
+					setStore("nodes", parentId, index, "icon", null)
+					saveChanges()
+				},
+				redo() {
+					setStore("nodes", parentId, index, "icon", iconName)
+					saveChanges()
+				}
 			}
 		}
 	}
@@ -1317,6 +1360,9 @@ const wrappedUpdateBoardStyles = actionsMiddleware(updateBoardStyles)
 const wrappedUpdateImgPath = actionsMiddleware(updateImgPath)
 const wrappedTierListAddImg = actionsMiddleware(tierListAddImg)
 const wrappedColumnToBoard = actionsMiddleware(columnToBoard)
+const wrappedUpdateBoardImg = actionsMiddleware(updateBoardImg)
+const wrappedUpdateBoardIcon = actionsMiddleware(updateBoardIcon)
+
 
 
 export {
@@ -1356,5 +1402,8 @@ export {
 	wrappedUpdateImgPath as updateImgPath,
 	wrappedTierListAddImg as tierListAddImg,
 	wrappedColumnToBoard as columnToBoard,
+	wrappedUpdateBoardImg as updateBoardImg,
+	wrappedUpdateBoardIcon as updateBoardIcon,
+
 	setTiers, clone, updateEdge
 }

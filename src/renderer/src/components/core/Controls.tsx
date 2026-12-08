@@ -2,7 +2,7 @@ import { saveChanges } from "../../shared/utils"
 import { setStore, store } from "../../shared/store"
 
 export default () => {
-	const classes = "cursor-pointer border border-border bg-card hover:bg-primary px-4 py-2 pointer-events-auto"
+	const classes = "cursor-pointer border border-border bg-background hover:border-primary hover:bg-card px-4 py-2 pointer-events-auto"
 
 	function Zoom(zoom: number) {
 		let scale = store.viewport.scale

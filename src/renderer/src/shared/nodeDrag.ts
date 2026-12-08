@@ -1,9 +1,9 @@
 import { onCleanup } from "solid-js"
 import { store, setStore } from "./store"
-import { NodeType, type NodeUnion } from "../types"
+import { type NodeUnion } from "../types"
 import { addSelected, saveChanges } from "./utils"
 import moveNode from "./moveNode"
-import { findNodeById, getActiveBoardId, updateChildPosition, updatePosition, updateZIndex } from "./update"
+import { findNodeById, updateChildPosition, updatePosition, updateZIndex } from "./update"
 
 function isOverlapping(mouseX: number, mouseY: number, targetEl: Element) {
 	const rect = targetEl.getBoundingClientRect()
@@ -212,8 +212,8 @@ export function useDraggable(node: NodeUnion, is_child: boolean = false, ignored
 				const targets = document.querySelectorAll(`#${node.id}`)
 				console.info(targets[0].getBoundingClientRect())
 				moveNode(node.id, "None", true, true, {
-					x: Math.round(targets[0].getBoundingClientRect().x / 10) * 10,
-					y: Math.round(targets[0].getBoundingClientRect().y / 10) * 10
+					x: (Math.round(targets[0].getBoundingClientRect().x / 10) * 10) / store.viewport.scale,
+					y: (Math.round(targets[0].getBoundingClientRect().y / 10) * 10) / store.viewport.scale
 				})
 				//TODO: snap to grid
 			} else {

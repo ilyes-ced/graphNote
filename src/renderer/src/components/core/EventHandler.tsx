@@ -823,7 +823,12 @@ const extraOptions = () => {
 			return (
 				<div>
 					<div class="border-b-2 border-border my-2"></div>
-					{Option(`Delete Nodes`, () => { removeNodeById(selectedNodes[0].id) })}
+					{Option(`Delete Nodes`, () => {
+						selectedNodes.forEach((node) => {
+							removeNodeById(node.id)
+						})
+					})}
+					//TODO: to finish this
 					{Option(`Copy Nodes`, () => { })}
 					{Option(`Duplicate Nodes`, () => { })}
 					{Option(`Move nodes to board`, () => { }, <AiFillCaretRight class="text-sm opacity-70" />)}

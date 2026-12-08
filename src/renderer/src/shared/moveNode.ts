@@ -85,29 +85,5 @@ export default function moveNode(
 			},
 			distNode.id
 		)
-
-		////////////////////////////////////////////////
-		//
-		//    setStore("nodes", (nodes) =>
-		//      nodes.map((node) => {
-		//        if (node.id === distNodeId && node.type === NodeType.Column) {
-		//          const existingChildren = node.children ?? [];
-		//          return {
-		//            ...node,
-		//            children: [
-		//              ...existingChildren,
-		//              {
-		//                ...movedNode,
-		//                // removing x and y
-		//                x: undefined,
-		//                y: undefined,
-		//                index: existingChildren.length,
-		//              },
-		//            ],
-		//          };
-		//        }
-		//        return node;
-		//      })
-		//    );
 	}
 }

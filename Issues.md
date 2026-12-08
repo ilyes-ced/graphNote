@@ -163,6 +163,7 @@
 - [ ] refactoring the update.ts logic
   - [ ] reimplement the redo/undo system
   - [ ] refactor into smaller files
+- [ ] Board Node: uploading an img, needs to be scaled down to 60x60 by the pickFile function once the file is choosen
 
 
 

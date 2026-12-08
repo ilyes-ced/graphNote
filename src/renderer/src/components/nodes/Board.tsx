@@ -4,6 +4,8 @@ import { useDraggable } from "../../shared/nodeDrag"
 import { findNodeById } from "../../shared/update"
 import { VsCode } from 'solid-icons/vs'
 import EditableTitle from "./EditableTitle"
+import { Match, Switch, createEffect, createSignal, onMount } from "solid-js"
+import { readImage } from "../../shared/utils"
 
 type BoardProps = Board & {
 	is_child?: boolean
@@ -11,6 +13,7 @@ type BoardProps = Board & {
 
 export default (node: BoardProps) => {
 	const { startDrag } = useDraggable(node, node.is_child)
+	const [imgSrc, setImgSrc] = createSignal("")
 
 	//const iconType = (icon_path: string): "svg" | "img" => {
 	//  console.log(icon_path);
@@ -57,6 +60,24 @@ export default (node: BoardProps) => {
 		})
 	}
 
+
+	const loadImage = async () => {
+		try {
+			setImgSrc(await readImage(node.img ?? ""))
+		} catch (err) {
+			setImgSrc(await readImage("image/placeholder.png"))
+		}
+	}
+	onMount(async () => {
+		if (node.img) {
+			loadImage()
+		}
+	})
+	createEffect(() => {
+		console.log(node.img)
+		loadImage()
+	})
+
 	//Todo: remove this later it causes it to be undraggable in the ref={}
 	return (
 		<div
@@ -94,7 +115,18 @@ export default (node: BoardProps) => {
 					// "border-radius": node.is_child ? "10px" : "15px",
 				}}
 			>
-				<VsCode class="size-full p-2" />
+
+				<Switch fallback={<VsCode class="size-full p-2" />}>
+					<Match when={node.icon}>
+						icon
+					</Match>
+					<Match when={node.img}>
+						<img class="pointer-events-none h-full object-cover object-cente" src={imgSrc()} alt={node.img} />
+					</Match>
+				</Switch>
+
+
+
 			</div>
 			<div class="text_container flex flex-col justify-center items-center" style={{ color: node.textColor ?? "var(--color-foreground)" }}>
 				<div

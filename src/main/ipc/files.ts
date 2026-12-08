@@ -43,12 +43,12 @@ export function registerFilesIpc() {
         return data
     })
 
-    ipcMain.handle("selectFile", async () => {
+    ipcMain.handle("selectFile", async (_, resolution?: { h: number, w: number }) => {
         const result = await dialog.showOpenDialog({
             properties: ["openFile"],
             filters: [{ name: "Images", extensions: ["png", "jpg", "jpeg", "webp", "avif"] }]
         })
-        return await importLocalImage(result.filePaths[0])
+        return await importLocalImage(result.filePaths[0], resolution)
     })
 
 

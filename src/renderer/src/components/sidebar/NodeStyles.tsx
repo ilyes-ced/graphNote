@@ -1,7 +1,8 @@
 import { setStore, store } from "../../shared/store"
-import { findNodeById, getActiveBoardId, toggleDesc, toggleTitle } from "../../shared/update"
+import { findNodeById, getActiveBoardId, toggleDesc, toggleTitle, updateBoardImg } from "../../shared/update"
 import { Show, createEffect, createSignal, onMount } from "solid-js"
 import { NodeType } from "../../types"
+import { FaSolidImage } from 'solid-icons/fa'
 
 
 export default () => {
@@ -11,6 +12,7 @@ export default () => {
 
 	const [showTitleToggle, setShowTitleToggle] = createSignal(false)
 	const [showDescToggle, setShowDescToggle] = createSignal(false)
+	const [showBoardToggle, setShowBoardToggle] = createSignal(false)
 
 	const setColors = () => {
 		const nodeId = store.selectedNodes.values().next().value
@@ -44,6 +46,9 @@ export default () => {
 			if (selectedNodes.every((node) => [NodeType.Url, NodeType.Image, NodeType.Color, NodeType.Document, NodeType.TierList].includes(node.type))) {
 				setShowDescToggle(true)
 			}
+			if (selectedNodes.every((node) => node.type === NodeType.Board)) {
+				setShowBoardToggle(true)
+			}
 		})
 	})
 
@@ -56,6 +61,18 @@ export default () => {
 	const toggleDescs = () => {
 		store.selectedNodes.forEach((node) => {
 			toggleDesc(node)
+		})
+	}
+
+	const setImgs = (icon?: boolean) => {
+		store.selectedNodes.forEach(async (node) => {
+			if (icon) {
+			} else {
+				//? 60x60 any more doesnt look any different unless you zoom
+				//? 360 seems to be optimimum in terms of quality to size even when zooming
+				const path = await window.api.selectFile({ w: 360, h: 360 })
+				updateBoardImg(node, path)
+			}
 		})
 	}
 
@@ -129,7 +146,48 @@ export default () => {
 						</div>
 					</div>
 				</Show>
-			</div>
-		</div>
+
+				<Show when={showBoardToggle()}>
+					<div
+						class="flex group/hov flex-col space-y-4 overflow-x-visible relative transition duration-200 ease-out hover:translate-x-2 cursor-pointer "
+						onClick={() => {
+							// TODO here we show a modal full of icons
+						}}
+					>
+						<div>
+							<div class="icon flex flex-col justify-center items-center z-10 bg-accent aspect-square group-hover/hov:bg-red-500 pointer-events-auto">
+								<div class="flex flex-col size-full p-2">
+									<div class="border-b-0 h-1/6 w-full" ></div>
+									<div
+										class="h-5/6 w-full flex items-center justify-center"
+									>
+										{/* add when is selected otherwise keep empty */}
+									</div>
+								</div>
+							</div>
+							<p class="text-sm text-center">icon</p>
+						</div>
+					</div>
+					<div
+						class="flex group/hov flex-col space-y-4 overflow-x-visible relative transition duration-200 ease-out hover:translate-x-2 cursor-pointer "
+						onClick={() => setImgs()}
+					>
+						<div>
+							<div class="icon flex flex-col justify-center items-center z-10 bg-accent aspect-square group-hover/hov:bg-red-500 pointer-events-auto">
+								<div class="flex flex-col size-full p-2">
+									<div class="border-b-0 h-1/6 w-full" ></div>
+									<div
+										class="h-5/6 w-full flex items-center justify-center"
+									>
+										<FaSolidImage />
+									</div>
+								</div>
+							</div>
+							<p class="text-sm text-center">image</p>
+						</div>
+					</div>
+				</Show>
+			</div >
+		</div >
 	)
 }

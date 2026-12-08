@@ -26,7 +26,7 @@ const api = {
 	onYoutubeDownloadComplete: (callback) => ipcRenderer.on("youtube-download-complete", (_, data) => callback(data)),
 	getLocalVideo: (data: any) => ipcRenderer.invoke("getLocalVideo", data),
 	getSizes: () => ipcRenderer.invoke("getSizes"),
-	selectFile: () => ipcRenderer.invoke("selectFile"),
+	selectFile: (selectFile?: { h: number, w: number }) => ipcRenderer.invoke("selectFile", selectFile),
 	deleteUnusedFiles: () => ipcRenderer.invoke("deleteUnusedFiles")
 }
 

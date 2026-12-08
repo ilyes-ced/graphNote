@@ -135,7 +135,8 @@ interface Color extends Node, ChildNode {
 
 interface Board extends Node, ChildNode {
 	title: string
-	icon_path: string
+	icon?: string
+	img?: string
 	bgImagePath?: string
 	bgColor?: ColorType
 	gridColor?: ColorType
