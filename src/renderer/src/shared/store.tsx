@@ -94,12 +94,14 @@ interface GlobalStore {
 
 	settingsModal: boolean
 	contextMenuModal: boolean
+	searchModal: boolean
 
 	pdfFile: String | null
 
 	userConfig: UserConfig
 
 	nodeViewerNodeId: string
+
 }
 
 const [store, setStore] = createStore<GlobalStore>({
@@ -140,6 +142,8 @@ const [store, setStore] = createStore<GlobalStore>({
 
 	settingsModal: false,
 	contextMenuModal: false,
+	searchModal: false,
+
 
 	pdfFile: null,
 

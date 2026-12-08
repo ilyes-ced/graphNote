@@ -168,7 +168,7 @@ const StylesModal = (props: { style: null | StyleKind; top: number }) => {
           ${open() ? "opacity-100 scale-100 pointer-events-auto" : "opacity-0 scale-95 pointer-events-none"}`}
             style={{ top: `${props.top}px` }}
         >
-            <div id="colorSelectMenu" class="border-2 border-border p-3 w-fit bg-background space-y-3">
+            <div id="edgeSelectMenu" class="border-2 border-border p-3 w-fit bg-background space-y-3">
                 <Switch>
                     <Match when={last() === "Color"}>
                         <div class="grid grid-cols-4 gap-2 w-30">

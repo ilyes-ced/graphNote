@@ -408,6 +408,7 @@ export default (props: any) => {
 						redo()
 						break
 					case "f": // search
+						setStore("searchModal", !store.searchModal)
 						break
 					case "a": // saelect all
 						if (!isTextInputFocused()) setStore("selectedNodes", new Set(store.nodes[getActiveBoardId()].map((node) => node.id)))
@@ -424,6 +425,7 @@ export default (props: any) => {
 						//? close modals
 						setStore("pdfFile", null)
 						setStore("settingsModal", false)
+						setStore("searchModal", false)
 						break
 					case "Delete":
 						store.selectedNodes.forEach((selectedNode) => {

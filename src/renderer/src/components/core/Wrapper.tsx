@@ -10,6 +10,7 @@ import { updateArrowsPositions } from "../../shared/utils"
 import MiniMap from "./MiniMap"
 import NodeList from "../sidebar/NodeList"
 import Edges from "./Edges"
+import SearchBar from "./SearchBar"
 
 export default () => {
 	const [wrapperRef, setWrapperRef] = createSignal(null)
@@ -65,11 +66,16 @@ export default () => {
 						<ViewPort wrapperRef={setWrapperRef}>
 							<Nodes />
 							<Edges />
-							<div id="edges"></div>
 						</ViewPort>
+
 						<Show when={store.userConfig.showNavigation}>
 							<MiniMap wrapperRef={() => wrapperRef} />
 						</Show>
+
+						<Show when={store.searchModal}>
+							<SearchBar />
+						</Show>
+
 						<NodeList />
 					</Pan>
 				</Zoom>
