@@ -13,10 +13,24 @@ export function registerFilesIpc() {
             case "image":
                 subDir = "images"
                 break;
+            case "video":
+                subDir = "videos"
+                break;
+            case "music":
+                subDir = "music"
+                break;
+            case "document":
+                subDir = "documents"
+                break;
+            case "code":
+                subDir = "codes"
+                break;
+            case "text":
+                subDir = "texts"
+                break;
             default:
                 break;
         }
-
         const dir = safeJoin(basePath, subDir)
         safeJoin(dir, name)
 

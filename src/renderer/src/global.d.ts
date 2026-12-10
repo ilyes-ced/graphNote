@@ -26,6 +26,7 @@ declare global {
 			onYoutubeDownloadProgress: (callback: any) => Promise<any>
 			onYoutubeDownloadComplete: (callback: any) => Promise<any>
 			getLocalVideo: (vidName: any) => Promise<any>
+			getLocalAudio: (vidName: any) => Promise<any>
 			getSizes: () => Promise<any>
 			selectFile: (resolution?: { h: number, w: number }) => Promise<any>
 			deleteUnusedFiles: () => Promise<any>

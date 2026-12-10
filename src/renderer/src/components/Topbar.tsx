@@ -8,6 +8,7 @@ import { AiFillMoon } from 'solid-icons/ai'
 import { IoSettingsSharp } from 'solid-icons/io'
 import { FaSolidTrashAlt } from 'solid-icons/fa'
 import { Portal } from "solid-js/web"
+import { AiOutlineHome } from 'solid-icons/ai'
 
 export default () => {
 	const [dataSize, setDataSize] = createSignal({
@@ -36,7 +37,7 @@ export default () => {
 								<>
 									<div
 										id={`${breadcrumb.id}`}
-										class="p-[5px] border-2 border-border transition duration-100 ease-out pointer-events-auto bg-background"
+										class="px-[5px] border-2 border-border transition duration-100 ease-out pointer-events-auto bg-background"
 										classList={{
 											breadcrumb_path: true,
 											breadcrumb: !(index() === store.activeBoards.length - 1),
@@ -54,7 +55,12 @@ export default () => {
 											}
 										}}
 									>
-										[logo]{breadcrumb.title}
+										<div class="flex items-center space-x-2">
+											<div class="self-stretch aspect-square flex items-center justify-center">
+												<AiOutlineHome class="size-full" size={20} />
+											</div>
+											<div class="p-[5px]">{breadcrumb.title}</div>
+										</div>
 									</div>
 									{!(index() === store.activeBoards.length - 1) && (
 										<span class="self-center mx-1 my-0 ">

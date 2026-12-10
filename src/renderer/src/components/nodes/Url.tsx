@@ -44,7 +44,6 @@ export default (node: UrlProps) => {
 	function isRedditUrl(url: string): boolean {
 		try {
 			const hostname = new URL(url).hostname.toLowerCase()
-
 			return hostname === "reddit.com" || hostname === "www.reddit.com" || hostname.endsWith(".reddit.com")
 		} catch {
 			return false

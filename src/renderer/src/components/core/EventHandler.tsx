@@ -14,7 +14,6 @@ import {
 	newUrlNode,
 	removeNodeById,
 	updateBoardStyles,
-	updateURL,
 	updateUrlThumb
 } from "../../shared/update"
 import { redo, undo } from "../../shared/actions"
@@ -656,7 +655,7 @@ export default (props: any) => {
 									class="w-full px-3 py-2 text-left hover:bg-background flex items-stretch gap-3 cursor-pointer"
 									onclick={(e) => {
 										setStore("contextMenuModal", false)
-										setModalPos({ x: e.target.getBoundingClientRect().top, y: e.target.getBoundingClientRect().right })
+										setModalPos({ x, y })
 										setGridPicker(true)
 									}}
 								>

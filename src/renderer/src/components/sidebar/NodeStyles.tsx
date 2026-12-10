@@ -47,7 +47,7 @@ export default () => {
 			if (selectedNodes.every((node) => [NodeType.Todo, NodeType.TierList].includes(node.type))) {
 				setShowTitleToggle(true)
 			}
-			if (selectedNodes.every((node) => [NodeType.Url, NodeType.Image, NodeType.Color, NodeType.Document, NodeType.TierList].includes(node.type))) {
+			if (selectedNodes.every((node) => [NodeType.Url, NodeType.Image, NodeType.Color, NodeType.Document, NodeType.Video, NodeType.Audio, NodeType.TierList].includes(node.type))) {
 				setShowDescToggle(true)
 			}
 			if (selectedNodes.every((node) => node.type === NodeType.Board)) {

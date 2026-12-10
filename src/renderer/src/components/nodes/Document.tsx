@@ -48,17 +48,18 @@ export default (node: DocumentProps) => {
 	}
 
 	return (
-		<div class="flex flex-col  space-y-2">
+		<div class="flex flex-col space-y-2 w-full min-w-0">
 			<div class="flex items-center justify-center">
 				<canvas class="w-full" id={`pdfContainer_${node.id}`}></canvas>
 			</div>
-			<div class="flex flex-row p-2 space-x-2">
-				<div class="flex items-center justify-center">
+			<div class="flex flex-row p-2 space-x-2 min-w-0">
+				<div class="flex items-center justify-center shrink-0">
 					<Svg width={40} height={40} classes="" icon_name={"pdf"} />
 				</div>
-				<div class="flex flex-col">
-					<div class="text-lg font-extrabold">doc name</div>
-
+				<div class="flex flex-col flex-1 min-w-0">
+					<div class="text-lg font-extrabold wrap-break-word">
+						{node.path.split(/[\\/]/).pop()}
+					</div>
 					<div class="flex flex-row space-x-2">
 						<div class="down_pdf underline cursor-pointer hover:text-primary transition-colors duration-200">Download</div>
 						<div
@@ -69,7 +70,6 @@ export default (node: DocumentProps) => {
 							Open
 						</div>
 						<div>11 MB</div>
-						//{store.nodeViewerNodeId}
 					</div>
 				</div>
 			</div>

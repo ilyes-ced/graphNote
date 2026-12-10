@@ -51,6 +51,10 @@ const ignoredClasses = (
 				}
 			case NodeType.Document:
 				return { classes: ["down_pdf", "open_pdf"], ids: ["secondaryEditor"] }
+			case NodeType.Video:
+				return { classes: ["down_vid", "open_vid"] }
+			case NodeType.Audio:
+				return { classes: ["down_audio", "open_audio"], ids: ["audioPlayer"] }
 			case NodeType.Table:
 				return { tags: ["table", "td"], classes: ["mainTable"] }
 			case NodeType.TierList:

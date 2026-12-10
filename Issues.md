@@ -151,7 +151,7 @@
   - [x] description doesnt appear when you transfrom from note node
   - [x] youtube description are not full but truncated
 - [x] multi node drag doesnt work correctly
-- [ ] mouse side button to navigate active boards
+- [x] mouse side button to navigate active boards
 - [x] when nodes are selected dragging another node drags them too
 - [ ] make board nodes borders similar to other nodes in terms of sizing
 - [ ] Edges:
@@ -164,7 +164,10 @@
   - [ ] reimplement the redo/undo system
   - [ ] refactor into smaller files
 - [x] Board Node: uploading an img, needs to be scaled down to 60x60 by the pickFile function once the file is choosen
-
+- [ ] Column Node: when draging multiple nodes, only one is nested in the col (same applies to boards probably)
+- [ ] board node: icon takes column text color when nested
+- [ ] better youtube vid download status
+- [ ] add editing doc,vid,audio file names
 
 
 # extra features
@@ -177,7 +180,7 @@
     - [x] Urls thunmbnails
     - [x] Videos
 - [x] css bg color is brighter and paler than it should be
-- [ ] opening URLs: dont open the url in the electron app send it to the default browser
+- [x] opening URLs: dont open the url in the electron app send it to the default browser
 - [x] right click menu
 - [ ] daily tasks node (or set the recurring period)
 - [x] extend Url node to take full screen, display the video and the its description to the side
@@ -248,3 +251,12 @@ must run this command sometimes when deleting node modules:
 ```
 node node_modules/youtube-dl-exec/scripts/postinstall.js
 ```
+
+# sources 
+file icons: https://www.svgrepo.com/collection/file-type-doctype-vectors/
+
+potential:
+- https://www.svgrepo.com/collection/file-icons/
+- https://www.svgrepo.com/collection/simple-file-types-line-vectors/
+- https://www.svgrepo.com/collection/document-formats/
+- https://www.svgrepo.com/collection/vscode-icons/

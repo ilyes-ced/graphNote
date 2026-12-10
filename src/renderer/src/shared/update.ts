@@ -1,8 +1,10 @@
-import { Board, Image, Color, Column, NodeType, NodeUnion, Note, Table, Task, Activity, Todo, Url, ColorType, Document, TierList, Tier, ColumnType, Edge, EdgeType } from "../types"
+import { Board, Image, Color, Column, NodeType, NodeUnion, Note, Table, Task, Activity, Todo, Url, ColorType, Document, TierList, Tier, Edge, EdgeType } from "../types"
 import { setStore, store } from "./store"
 import { saveChanges } from "./utils"
 import { actionsMiddleware } from "./actions"
 import { reconcile, unwrap } from "solid-js/store"
+import { colornames } from "color-name-list"
+import nearestColor from "nearest-color"
 
 const cloneTasks = (tasks: Task[]): Task[] => unwrap(tasks).map((t) => ({ ...t }))
 
@@ -623,11 +625,25 @@ const generateNewNode = (type: NodeType, x: number, y: number): NodeUnion => {
 			} satisfies Document
 
 		case NodeType.Color:
+			let letters = "0123456789ABCDEF";
+			let color: ColorType = '#';
+			// consist of 6 letter or digits
+			for (let i = 0; i < 6; i++)
+				color += letters[(Math.floor(Math.random() * 16))];
+
+			const colors = colornames.reduce((acc: any, { name, hex }) => {
+				acc[name] = hex
+				return acc
+			}, {})
+			const nearest = nearestColor.from(colors)
+			const result = nearest(color)
+
 			return {
 				...base,
-				colorValue: "#ffffff", //TODO: randomize it
-				showDescription: false,
-				description: '{"type":"doc","content":[{"type":"paragraph","attrs":{"textAlign":null}}]}'
+				colorValue: color, //TODO: randomize it
+				showDescription: true,
+				//? the dependencies 'color-name-list nearest-color' for this function are too heavy reconsider keeping it
+				description: `{"type":"doc","content":[{"type":"paragraph","attrs":{"textAlign":null},"content":[{"type":"text","text":"${result.name}"}]}]}`
 			} satisfies Color
 
 		case NodeType.Image:
@@ -791,7 +807,7 @@ const newImageNode = (img: string, x: number, y: number) => {
 		index: 0,
 		path: img,
 		title: "Untitled Image",
-		description: "test"
+		description: '{"type":"doc","content":[{"type":"paragraph","attrs":{"textAlign":null}}]}'
 	}
 
 	setStore("nodes", activeBoardId, (nodes = []) => [...nodes, imageNode])
@@ -1041,7 +1057,7 @@ const updateActivityCounter = (nodeId: string, date: string, newValue: number) =
 }
 
 
-const newDocumentNode = (path: string, x: number, y: number) => {
+const newFileNode = (path: string, x: number, y: number, type: NodeType) => {
 	const activeBoardId = getActiveBoardId()
 
 	//todo: adjust the x and y to scale as well
@@ -1055,13 +1071,13 @@ const newDocumentNode = (path: string, x: number, y: number) => {
 
 	const docNode = {
 		id: generateNewId(),
-		type: NodeType.Document,
+		type: type,
 		width: 300,
 		x: snappedX,
 		y: snappedY,
 		index: 0,
 		path: path,
-		description: "test"
+		description: '{"type":"doc","content":[{"type":"paragraph","attrs":{"textAlign":null}}]}'
 	}
 
 	setStore("nodes", activeBoardId, (nodes = []) => [...nodes, docNode])
@@ -1355,7 +1371,7 @@ const wrappedNewNoteNode = actionsMiddleware(newNoteNode)
 const wrappedNewUrlNode = actionsMiddleware(newUrlNode)
 const wrappedUpdateActivityCounter = actionsMiddleware(updateActivityCounter)
 const wrappedReorderTasks = actionsMiddleware(reorderTasks)
-const wrappedNewDocumentNode = actionsMiddleware(newDocumentNode)
+const wrappedNewFileNode = actionsMiddleware(newFileNode)
 const wrappedUpdateBoardStyles = actionsMiddleware(updateBoardStyles)
 const wrappedUpdateImgPath = actionsMiddleware(updateImgPath)
 const wrappedTierListAddImg = actionsMiddleware(tierListAddImg)
@@ -1397,7 +1413,7 @@ export {
 	wrappedNewUrlNode as newUrlNode,
 	wrappedUpdateActivityCounter as updateActivityCounter,
 	wrappedReorderTasks as reorderTasks,
-	wrappedNewDocumentNode as newDocumentNode,
+	wrappedNewFileNode as newFileNode,
 	wrappedUpdateBoardStyles as updateBoardStyles,
 	wrappedUpdateImgPath as updateImgPath,
 	wrappedTierListAddImg as tierListAddImg,

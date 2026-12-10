@@ -41,7 +41,7 @@ export default (node: ImageProps) => {
 
 			<img class="pointer-events-none" style={{ width: "100%" }} src={imgSrc()} alt={node.path} />
 			<Show when={node.showDescription && node.path !== ""}>
-				<Editor id={node.id} desc={node.description ?? ""} />
+				<Editor id={node.id} desc={node.description ?? '{"type":"doc","content":[{"type":"paragraph","attrs":{"textAlign":null}}]}'} />
 			</Show>
 		</div>
 	)

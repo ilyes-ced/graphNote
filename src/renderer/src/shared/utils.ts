@@ -1,8 +1,8 @@
 import { setStore, store } from "./store"
 import { saveEdgesJSON, saveNodesJSON } from "./save"
-import { Payload } from "../types"
+import { NodeType, Payload } from "../types"
 import saveFile from "./saveFile"
-import { findNodeById, getActiveBoardId, newDocumentNode, newImageNode, tierListAddImg } from "./update"
+import { findNodeById, getActiveBoardId, newFileNode, newImageNode, tierListAddImg } from "./update"
 
 const addSelected = (e: MouseEvent, nodeId: string) => {
 	// if click is on child dont do it
@@ -100,19 +100,20 @@ const recieveDragNDropFile = (payload: Payload) => {
 		if (result.success) {
 			console.log("file type:", fileType)
 
+			const pos = payload.position
 			switch (fileType) {
 				//todo: add the item to the nodes store depending on the fileType
 				case "image":
-					const imgPos = payload.position
-					newImageNode(result.path, imgPos.x + index * 30, imgPos.y + index * 30)
+					newImageNode(result.path, pos.x + index * 30, pos.y + index * 30)
 					break
 				case "video":
+					newFileNode(result.path, pos.x + index * 30, pos.y + index * 30, NodeType.Video)
 					break
 				case "music":
+					newFileNode(result.path, pos.x + index * 30, pos.y + index * 30, NodeType.Audio)
 					break
 				case "document":
-					const docPos = payload.position
-					newDocumentNode(result.path, docPos.x + index * 30, docPos.y + index * 30, "widget")
+					newFileNode(result.path, pos.x + index * 30, pos.y + index * 30, NodeType.Document)
 					break
 				case "code":
 					break

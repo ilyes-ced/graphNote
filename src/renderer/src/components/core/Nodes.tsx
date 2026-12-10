@@ -11,6 +11,8 @@ import Image from "../nodes/Image"
 import Color from "../nodes/Color"
 import Activity from "../nodes/Activity"
 import Document from "../nodes/Document"
+import Video from "../nodes/Video"
+import Audio from "../nodes/Audio"
 import NodeWrapper from "./NodeWrapper"
 import TierList from "../nodes/TierList"
 
@@ -79,6 +81,12 @@ export default () => {
 									</Match>
 									<Match when={node.type === NodeType.Document}>
 										<Document {...node} />
+									</Match>
+									<Match when={node.type === NodeType.Video}>
+										<Video {...node} />
+									</Match>
+									<Match when={node.type === NodeType.Audio}>
+										<Audio {...node} />
 									</Match>
 									<Match when={node.type === NodeType.TierList}>
 										<TierList {...node} />

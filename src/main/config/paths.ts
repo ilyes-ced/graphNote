@@ -9,6 +9,8 @@ export const Paths = {
     edges: path.join(basePath, "edges.json"),
     settings: path.join(basePath, "settings.json"),
     images: path.join(basePath, "images"),
+    videos: path.join(basePath, "videos"),
+    audios: path.join(basePath, "music"),
     urlCache: path.join(basePath, "cache", "urls"),
     youtubeCache: path.join(basePath, "cache", "youtube"),
     backups: (type: "nodes" | "edges") => path.join(basePath, `${type}Backup`),

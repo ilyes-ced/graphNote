@@ -34,6 +34,8 @@ enum NodeType {
 
 	Code = "Code",
 	Document = "Document",
+	Video = "Video",
+	Audio = "Audio",
 	Upload = "Upload",
 
 	Drawing = "Drawing",
@@ -172,6 +174,16 @@ interface Document extends Node, ChildNode {
 	showDescription: boolean
 	description?: string
 }
+interface Video extends Node, ChildNode {
+	path: string
+	showDescription: boolean
+	description?: string
+}
+interface Audio extends Node, ChildNode {
+	path: string
+	showDescription: boolean
+	description?: string
+}
 
 ////////////////////////////////////////////////
 
@@ -213,7 +225,7 @@ interface Edge {
 
 ////////////////////////////////////////////////
 
-type NodeUnion = Note | Comment | Todo | Table | Url | Activity | Arrow | Board | Column | Code | Document | Upload | Drawing | Sketch | Color | Image
+type NodeUnion = Note | Comment | Todo | Table | Url | Activity | Arrow | Board | Column | Code | Document | Video | Audio | Upload | Drawing | Sketch | Color | Image
 
 export { NodeType, ColumnType, EdgeType }
 export type {
@@ -239,6 +251,8 @@ export type {
 	Edge,
 	Payload,
 	Document,
+	Video,
+	Audio,
 	Tier
 }
 
