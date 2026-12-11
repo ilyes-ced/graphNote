@@ -12,7 +12,7 @@ export default (node: NoteProps) => {
 	const [toolbar, setToolbar] = createSignal(false)
 	const [editable, setEditable] = createSignal(false)
 
-	const editor = Editor(node, () => editorRef, editable)
+	const editor = Editor(node, () => editorRef, editable, setEditable)
 
 	onCleanup(() => {
 		editor()?.destroy()

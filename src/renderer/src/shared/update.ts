@@ -590,10 +590,12 @@ const generateNewNode = (type: NodeType, x: number, y: number): NodeUnion => {
 		case NodeType.Table:
 			return {
 				...base,
-				columns: [],
+				cols: [],
 				rows: [],
+				showDescription: false,
+				description: '{"type":"doc","content":[{"type":"paragraph","attrs":{"textAlign":null}}]}',
+				showTitle: false,
 				title: "",
-				description: '{"type":"doc","content":[{"type":"paragraph","attrs":{"textAlign":null}}]}'
 			} satisfies Table
 
 		case NodeType.Url:

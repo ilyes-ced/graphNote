@@ -1,6 +1,9 @@
 ## graphNote
 A personal productivity app built with SolidJS and Electron, inspired by [Milanote](https://milanote.com).
 
+![Alt text](images/img.png)
+
+
 ### features
 - Infinite, free-form canvas with drag-and-drop
 - Zoom and pan

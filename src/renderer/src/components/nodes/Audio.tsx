@@ -4,6 +4,7 @@ import { Audio } from "../../types"
 import Svg from "./Svg"
 import WaveSurfer from "wavesurfer.js"
 import { Portal } from "solid-js/web"
+import { BackgroundColor } from "@tiptap/extension-text-style"
 
 const fmt = (s: number) =>
     isFinite(s) ? `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}` : "0:00"
@@ -35,8 +36,8 @@ export default (node: AudioProps) => {
             barGap: 1,
             barRadius: 2,
             cursorWidth: 0,
-            waveColor: "#4F4A85",
-            progressColor: "#6366f1",
+            waveColor: node.textColor,
+            progressColor: getComputedStyle(document.documentElement).getPropertyValue("--color-primary").trim(),
         })
 
         ws.on("play", () => setPlaying(true))
@@ -78,8 +79,8 @@ export default (node: AudioProps) => {
                 onPointerDown={(e) => e.stopPropagation()}
             >
                 <button class="cursor-pointer" onClick={() => ws?.playPause()}>
-                    {playing() ? <Svg width={40} height={40} classes="color-red-400" icon_name={"pause"} />
-                        : <Svg width={40} height={40} classes="color-red-400" icon_name={"play"} />
+                    {playing() ? <Svg width={40} height={40} bgColor={node.textColor} icon_name={"pause"} />
+                        : <Svg width={40} height={40} bgColor={node.textColor} icon_name={"play"} />
                     }
                 </button>
 
@@ -129,7 +130,7 @@ export default (node: AudioProps) => {
                     <Svg width={40} height={40} classes="" icon_name={"audio"} />
                 </div>
                 <div class="flex flex-col flex-1 min-w-0">
-                    <div class="text-lg font-extrabold wrap-break-word">{fileName()}</div>
+                    <div class="text-lg font-extrabold truncate hover:whitespace-normal hover:overflow-visible hover:text-clip hover:wrap-anywhere">{fileName()}</div>
                     <div class="flex flex-row space-x-2">
                         <div class="down_audio underline cursor-pointer hover:text-primary transition-colors duration-200">
                             Download

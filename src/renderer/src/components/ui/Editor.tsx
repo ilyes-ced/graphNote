@@ -11,7 +11,7 @@ import { For, untrack } from "solid-js"
 import { debounce } from "../../shared/utils"
 import { createEditorTransaction } from "solid-tiptap"
 
-import type { JSX } from "solid-js"
+import type { JSX, Setter } from "solid-js"
 
 import {
     MdFillFormat_bold, MdFillFormat_italic, MdFillStrikethrough_s, MdFillCode_off,
@@ -148,11 +148,23 @@ import { NodeType } from "../../types"
 export const Editor = (
     node: any,
     editorRef: () => HTMLDivElement,   // accessor, not the element
-    editable: Accessor<boolean>        // accessor, not editable()
+    editable: Accessor<boolean>,       // accessor, not editable()
+    ed?: Setter<boolean>
 ) => {
     const editor = createTiptapEditor(() => ({
         element: editorRef(),          // call it here
         editable: untrack(editable),
+        onBlur() {
+            console.log("fwieufhowieuhfoiauewhfoliuwehfouiwaehfloiuh")
+
+            if (ed) {
+                console.log("fwieufhowieuhfoiauewhfoliuwehfouiwaehfloiuh")
+                console.log("fwieufhowieuhfoiauewhfoliuwehfouiwaehfloiuh")
+                console.log("fwieufhowieuhfoiauewhfoliuwehfouiwaehfloiuh")
+                console.log("fwieufhowieuhfoiauewhfoliuwehfouiwaehfloiuh")
+                ed(false)
+            }
+        },
         onFocus() {
             updateZIndex(node.id)
         },

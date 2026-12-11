@@ -6,6 +6,8 @@
 - [ ] add animations to all actions
 - [ ] make adding nodes to column control the position of the insert
 - [x] reimplement leaderLine to suit our uses, like making it one of the items on the canvas so we dont need to update it when we move or zoom the canvas
+- [ ] local video player: remove the rounded corners
+- [ ] file svgs remove rounded corners
 
 # optimization
 

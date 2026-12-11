@@ -21,6 +21,8 @@ export default (props: any) => {
     let height = props.height || 32
     let icon_name: IconName = props.icon_name
     let classes = props.classes
+    let bgColor = props.bgColor
+
 
     const getCSSVar = (name: string) => getComputedStyle(document.documentElement).getPropertyValue(name).trim()
 
@@ -356,7 +358,7 @@ export default (props: any) => {
             width: width,
             height: height,
             svg: `
-                <svg fill="${icon_txt}" height="${height}px" width="${width}px"  viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><path d="M11.303 8l11.394 7.997L11.303 24z"/></svg>
+                <svg height="${height}px" width="${width}px" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><path d="M11.303 8l11.394 7.997L11.303 24z"/></svg>
 
             `
         },
@@ -364,7 +366,7 @@ export default (props: any) => {
             width: width,
             height: height,
             svg: `
-                <svg fill="${icon_txt}" height="${height}px" width="${width}px"  viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><path d="M18.432 7.5h4.547v17h-4.547zM9.022 7.5h4.545v17H9.022z"/></svg>
+                <svg height="${height}px" width="${width}px" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><path d="M18.432 7.5h4.547v17h-4.547zM9.022 7.5h4.545v17H9.022z"/></svg>
 
             `
         },
@@ -394,6 +396,7 @@ export default (props: any) => {
             width={display_icon.width}
             height={display_icon.height}
             class={classes}
+            style={{ background: bgColor }}
             viewBox={`0 0 ${display_icon.width} ${display_icon.height}`}
             innerHTML={display_icon.svg}
         ></svg>

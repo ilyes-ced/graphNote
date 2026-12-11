@@ -39,7 +39,7 @@ export default (node: VideoProps) => {
                     <Svg width={40} height={40} classes="" icon_name={"vid"} />
                 </div>
                 <div class="flex flex-col flex-1 min-w-0">
-                    <div class="text-lg font-extrabold wrap-break-word">
+                    <div class="text-lg font-extrabold truncate hover:whitespace-normal hover:overflow-visible hover:text-clip hover:wrap-anywhere">
                         {node.path.split(/[\\/]/).pop()}
                     </div>
                     <div class="flex flex-row space-x-2">
