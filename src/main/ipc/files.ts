@@ -68,16 +68,20 @@ export function registerFilesIpc() {
 
     ipcMain.handle("getSizes", async (_) => {
         //TODO: error handling for each one individually
-        const totalSize = await getFolderSize(basePath)
-        const imageSize = await getFolderSize(path.join(basePath, "images"))
-        const youtubeCacheSize = await getFolderSize(path.join(basePath, "cache", "youtube"))
-        const urlMetadataSize = await getFolderSize(path.join(basePath, "cache", "urls"))
-
-        return {
-            totalSize,
-            imageSize,
-            youtubeCacheSize,
-            urlMetadataSize
+        try {
+            const totalSize = await getFolderSize(basePath)
+            const imageSize = await getFolderSize(path.join(basePath, "images"))
+            const youtubeCacheSize = await getFolderSize(path.join(basePath, "cache", "youtube"))
+            const urlMetadataSize = await getFolderSize(path.join(basePath, "cache", "urls"))
+            return {
+                totalSize,
+                imageSize,
+                youtubeCacheSize,
+                urlMetadataSize
+            }
+        } catch (e) {
+            console.log(e)
+            throw new Error("Error getting file sizes")
         }
     })
 

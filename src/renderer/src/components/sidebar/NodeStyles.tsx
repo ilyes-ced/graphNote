@@ -1,5 +1,5 @@
 import { setStore, store } from "../../shared/store"
-import { findNodeById, getActiveBoardId, toggleDesc, toggleTitle, updateBoardImg } from "../../shared/update"
+import { findNodeById, getActiveBoardId, toggleDesc, toggleTitle, updateBoardImg, updateTableFilter } from "../../shared/update"
 import { JSX, Show, createEffect, createSignal, onMount } from "solid-js"
 import { NodeType } from "../../types"
 import { FaSolidImage, FaSolidFilter } from 'solid-icons/fa'
@@ -69,6 +69,12 @@ export default () => {
 	const toggleDescs = () => {
 		store.selectedNodes.forEach((node) => {
 			toggleDesc(node)
+		})
+	}
+
+	const toggleFilter = () => {
+		store.selectedNodes.forEach((node) => {
+			updateTableFilter(node)
 		})
 	}
 
@@ -149,7 +155,7 @@ export default () => {
 				</Show>
 
 				<Show when={showBoardTable()}>
-					{styleButton("filtering", <FaSolidFilter />, (e: MouseEvent) => { /* here set the table filtering to ON */ })}
+					{styleButton("filtering", <FaSolidFilter />, (e: MouseEvent) => { toggleFilter() })}
 				</Show>
 			</div >
 

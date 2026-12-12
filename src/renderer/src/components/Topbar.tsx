@@ -24,6 +24,7 @@ export default () => {
 
 	onMount(async () => {
 		const sizes = await window.api.getSizes()
+		console.log(sizes)
 		setDataSize(sizes)
 	})
 

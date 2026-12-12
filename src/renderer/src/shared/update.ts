@@ -323,6 +323,17 @@ const updateNodeWidth = (nodeId: string, width: number) => {
 	saveChanges()
 }
 
+
+const updateTableFilter = (nodeId: string) => {
+	const activeBoardId = getActiveBoardId()
+	const boardNodes = store.nodes[activeBoardId] ?? []
+	const index = boardNodes.findIndex((n) => n.id === nodeId)
+	if (index !== -1) {
+		setStore("nodes", activeBoardId, index, "filter", !store.nodes[activeBoardId][index].filter)
+	}
+	saveChanges()
+}
+
 //? update position of a nested node
 const updateChildPosition = (nodeId: string, x: number, y: number) => {
 	// find active board id
@@ -1017,11 +1028,6 @@ const unsetStripColor = () => {
 
 
 const updateNodeTitle = (nodeId: string, newValue: string) => {
-	console.log("|||||||||||||||||||||||||||updateNodeTitle")
-	console.log("|||||||||||||||||||||||||||updateNodeTitle")
-	console.log(nodeId, newValue)
-	console.log("|||||||||||||||||||||||||||updateNodeTitle")
-	console.log("|||||||||||||||||||||||||||updateNodeTitle")
 	for (const [parentId, nodeList] of Object.entries(store.nodes)) {
 		const index = nodeList.findIndex((n) => n.id === nodeId)
 		if (index !== -1) {
@@ -1032,14 +1038,10 @@ const updateNodeTitle = (nodeId: string, newValue: string) => {
 
 			return {
 				undo() {
-					console.log("IIIIIIIIIIIIIIIIIIIIIIIIIIIIIII oldTitle")
-					console.log(oldTitle)
 					setStore("nodes", parentId, index, "title", oldTitle)
 					saveChanges()
 				},
 				redo() {
-					console.log("IIIIIIIIIIIIIIIIIIIIIIIIIIIIIII newValue")
-					console.log(newValue)
 					setStore("nodes", parentId, index, "title", newValue)
 					saveChanges()
 				}
@@ -1356,32 +1358,7 @@ function updateBoardIcon(nodeId: string, iconName: string) {
 	}
 }
 
-// export {
-//   updateNote,
-//   updateZIndex,
-//   updatePosition,
-//   incrementSelectedNodesPositions,
-//   updateChildPosition,
-//   getActiveBoardId,
-//   isColumn,
-//   findNodeById,
-//   findParentIdByNodeId,
-//   removeNodeById,
-//   addNode,
-//   generateNewId,
-//   updateNodeWidth,
-//   newNode,
-//   updateTask,
-//   updateNodeColor,
-//   changeToUrlNode,
-//   unsetStripColor,
-//   updateNodeTitle,
-//   newImageNode,
-//   updateActivityCounter,
-//   reorderTasks,
-//   newDocumentNode,
-// };
-//
+
 
 //! very lazy behavior i know
 const wrappedUpdateNote = actionsMiddleware(updateNote)
@@ -1429,12 +1406,8 @@ export {
 	wrappedUpdateUrlThumb as updateUrlThumb,
 	wrappedUpdateZIndex as updateZIndex,
 	wrappedUpdatePosition as updatePosition,
-	updateMovingPosition,
 	wrappedIncrementSelectedNodesPositions as incrementSelectedNodesPositions,
 	wrappedUpdateChildPosition as updateChildPosition,
-	getActiveBoardId,
-	findNodeById, findEdgeById,
-	findParentIdByNodeId,
 	wrappedRemoveNodeById as removeNodeById,
 	wrappedRemoveEdgeById as removeEdgeById,
 	wrappedAddNode as addNode,
@@ -1461,5 +1434,7 @@ export {
 	wrappedUpdateBoardImg as updateBoardImg,
 	wrappedUpdateBoardIcon as updateBoardIcon,
 
-	setTiers, clone, updateEdge
+	setTiers, clone, updateEdge, updateMovingPosition,
+	getActiveBoardId, findNodeById, findEdgeById, findParentIdByNodeId,
+	updateTableFilter,
 }

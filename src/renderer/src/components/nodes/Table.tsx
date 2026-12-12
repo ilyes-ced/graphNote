@@ -1,4 +1,4 @@
-import { For, Show, createSignal, onCleanup } from "solid-js"
+import { For, Match, Show, Switch, createSignal, onCleanup } from "solid-js"
 import { ColumnType, Row, Table } from "../../types"
 import EditableTitle from "./EditableTitle"
 import TableRow from "./table/TableRow"
@@ -95,7 +95,7 @@ export default function TableComponent(node: TableProps) {
 				</Show>
 
 				<thead>
-					<TableHead cols={node.cols} startResize={startResize} resetWidths={resetWidths} />
+					<TableHead cols={node.cols} startResize={startResize} resetWidths={resetWidths} filter={node.filter} />
 				</thead>
 				<tbody>
 					<TableBody rows={node.rows} cols={node.cols} /><tr class="border-2 border-card bg-background">
@@ -167,6 +167,7 @@ const TableHead = (props: {
 	cols: Column[]
 	startResize: (e: MouseEvent, index: number) => void
 	resetWidths: () => void
+	filter: boolean
 }) => {
 	return (
 		<tr class="">
@@ -199,7 +200,35 @@ const TableHead = (props: {
 							</div>
 							{//TODO: make this enabled from the sidebar
 							}
-							<input type="text" placeholder="filter" class="px-2 w-0 min-w-full box-border outline-none border-b-2 border-primary" />
+							<Show when={props.filter}>
+								<Switch>
+									<Match when={col.typeDef === ColumnType.String}>
+										<input type="text" placeholder="Filter" class="px-2 w-0 min-w-full box-border outline-none border-b-2 border-primary" />
+									</Match>
+									<Match when={col.typeDef === ColumnType.Number}>
+										<div class="w-0 min-w-full space-x-1">
+											<input type="number" placeholder="Min" class="=[appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none w-1/2 text-center box-border outline-none border-b-2 border-primary" />
+											<input type="number" placeholder="Max" class="=[appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none w-1/2 text-center box-border outline-none border-b-2 border-primary" />
+										</div>
+
+									</Match>
+									<Match when={col.typeDef === ColumnType.Boolean}>
+										<div class="flex items-center gap-2">
+											<Checkbox checked={false} onToggle={(checked) => { }} />
+											<span class="text-sm font-light">True</span>
+											<Checkbox checked={false} onToggle={(checked) => { }} />
+											<span class="text-sm font-light">False</span>
+
+										</div>
+									</Match>
+									<Match when={col.typeDef === ColumnType.Date}>
+
+									</Match>
+									<Match when={col.typeDef === ColumnType.Badge}>
+
+									</Match>
+								</Switch>
+							</Show>
 						</div>
 
 						{/* resize handle (double-click to reset) */}
