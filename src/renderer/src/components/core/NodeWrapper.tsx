@@ -35,8 +35,7 @@ const ignoredClasses = (
 					classes: ["taskitem", "taskitem-text", "checkbox-check", "tasklist_handle", "sortable"]
 				}
 			case NodeType.Table:
-				return { tags: ["input"], classes: ["columnSelection"] }
-
+				return { tags: ["input"], classes: ["columnSelection", "col_resize_handle", "badgeList", "table_badge_modal"] }
 			case NodeType.Activity:
 				return {
 					classes: ["activityCell", "ch-subdomain-bg", "activityChangers"]

@@ -1,4 +1,4 @@
-import { Board, Image, Color, Column, NodeType, NodeUnion, Note, Table, Task, Activity, Todo, Url, ColorType, Document, TierList, Tier, Edge, EdgeType } from "../types"
+import { Board, Image, Color, Column, NodeType, NodeUnion, Note, Table, Task, Activity, Todo, Url, ColorType, Document, TierList, Tier, Edge, EdgeType, ColumnType } from "../types"
 import { setStore, store } from "./store"
 import { saveChanges } from "./utils"
 import { actionsMiddleware } from "./actions"
@@ -590,12 +590,50 @@ const generateNewNode = (type: NodeType, x: number, y: number): NodeUnion => {
 		case NodeType.Table:
 			return {
 				...base,
-				cols: [],
-				rows: [],
+				cols: [
+					{ key: "name", title: "Name", typeDef: ColumnType.String },
+					{ key: "age", title: "Age", typeDef: ColumnType.Number },
+					{ key: "active", title: "Active", typeDef: ColumnType.Boolean },
+					{ key: "joinedAt", title: "Joined", typeDef: ColumnType.Date },
+					{ key: "status", title: "Status", typeDef: ColumnType.Badge },
+					{ key: "skills", title: "Skills", typeDef: ColumnType.Badge },
+				],
+				rows: [
+					{
+						checked: true,
+						name: "Amina Benali",
+						age: 29,
+						active: true,
+						joinedAt: "2024-03-15",
+						status: ["in-progress"],
+						skills: ["react", "solid"],
+					},
+					{
+						checked: true,
+						name: "Karim Haddad",
+						age: 34,
+						active: false,
+						joinedAt: "2023-11-02",
+						status: ["done"],
+						skills: ["node"],
+					},
+					{
+						checked: false,
+						name: "Sara Messaoudi",
+						age: null,              // empty number cell
+						active: true,
+						joinedAt: null,         // empty date cell
+						status: [],             // no badge selected
+						skills: ["solid", "node", "react"],
+					},
+				],
 				showDescription: false,
 				description: '{"type":"doc","content":[{"type":"paragraph","attrs":{"textAlign":null}}]}',
 				showTitle: false,
 				title: "",
+				filter: false,
+				rowPerPage: 15,
+				activePage: 1
 			} satisfies Table
 
 		case NodeType.Url:

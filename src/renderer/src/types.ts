@@ -99,8 +99,6 @@ type Badge = {
 	color: ColorType
 }
 
-type BadgeRegistry = Record<string, Badge[]>
-
 enum ColumnType {
 	String = "String",
 	Number = "Number",
@@ -109,19 +107,32 @@ enum ColumnType {
 	Badge = "Badge"
 }
 // can add more in the future
-
 interface ColumnSchema {
 	key: string
 	title: string
 	typeDef: ColumnType
 }
+
+export type CellValueMap = {
+	[ColumnType.String]: string
+	[ColumnType.Number]: number | null
+	[ColumnType.Boolean]: boolean
+	[ColumnType.Date]: string | null   // ISO string, easy to serialize
+	[ColumnType.Badge]: string[]       // badge ids, resolved via BadgeRegistry
+}
+export type CellValue = CellValueMap[ColumnType]
+export type Row = Record<string, CellValue>
+
 interface Table extends Node, ChildNode {
 	cols: ColumnSchema[]
-	rows: Record<string, ColumnType>[]
+	rows: Row[]
 	showDescription: boolean
 	description?: string
 	showTitle: boolean
 	title?: string
+	filter: boolean
+	rowPerPage: number
+	activePage: number
 }
 ////////////////////////////////////////////////
 
@@ -243,7 +254,6 @@ export type {
 	Image,
 	Badge,
 	ColumnSchema,
-	BadgeRegistry,
 	Color,
 	Activity,
 	TierList,

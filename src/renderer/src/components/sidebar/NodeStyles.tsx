@@ -1,8 +1,8 @@
 import { setStore, store } from "../../shared/store"
 import { findNodeById, getActiveBoardId, toggleDesc, toggleTitle, updateBoardImg } from "../../shared/update"
-import { Show, createEffect, createSignal, onMount } from "solid-js"
+import { JSX, Show, createEffect, createSignal, onMount } from "solid-js"
 import { NodeType } from "../../types"
-import { FaSolidImage } from 'solid-icons/fa'
+import { FaSolidImage, FaSolidFilter } from 'solid-icons/fa'
 import { TbOutlineNumber0, TbOutlineNumber1, TbOutlineNumber2, TbOutlineNumber3, TbOutlineNumber4, TbOutlineNumber5, TbOutlineNumber6, TbOutlineNumber7, TbOutlineNumber8, TbOutlineNumber9, } from 'solid-icons/tb'
 
 export default () => {
@@ -15,6 +15,7 @@ export default () => {
 	const [showTitleToggle, setShowTitleToggle] = createSignal(false)
 	const [showDescToggle, setShowDescToggle] = createSignal(false)
 	const [showBoardToggle, setShowBoardToggle] = createSignal(false)
+	const [showBoardTable, setShowBoardTable] = createSignal(false)
 
 	const [top, setTop] = createSignal(0)
 
@@ -44,14 +45,17 @@ export default () => {
 			setShowTitleToggle(false)
 			setShowDescToggle(false)
 
-			if (selectedNodes.every((node) => [NodeType.Todo, NodeType.TierList].includes(node.type))) {
+			if (selectedNodes.every((node) => [NodeType.Todo, NodeType.TierList, NodeType.Table].includes(node.type))) {
 				setShowTitleToggle(true)
 			}
-			if (selectedNodes.every((node) => [NodeType.Url, NodeType.Image, NodeType.Color, NodeType.Document, NodeType.Video, NodeType.Audio, NodeType.TierList].includes(node.type))) {
+			if (selectedNodes.every((node) => [NodeType.Url, NodeType.Image, NodeType.Color, NodeType.Document, NodeType.Video, NodeType.Audio, NodeType.TierList, NodeType.Table].includes(node.type))) {
 				setShowDescToggle(true)
 			}
 			if (selectedNodes.every((node) => node.type === NodeType.Board)) {
 				setShowBoardToggle(true)
+			}
+			if (selectedNodes.every((node) => node.type === NodeType.Table)) {
+				setShowBoardTable(true)
 			}
 		})
 	})
@@ -97,117 +101,55 @@ export default () => {
 	}
 
 
+	const styleButton = (title: string | Element | undefined, content: string | Element | undefined, func: Function, style?: string | JSX.CSSProperties | undefined) => (
+		<div
+			class="flex group/hov flex-col space-y-4 overflow-x-visible relative transition duration-200 ease-out hover:translate-x-2 cursor-pointer "
+			onClick={() => func()}
+		>
+			<div>
+				<div class="icon flex flex-col justify-center items-center z-10 bg-accent aspect-square group-hover/hov:bg-red-500 pointer-events-auto">
+					<div class="flex flex-col size-full p-2">
+						<Show when={style !== undefined}>
+
+							<div class="border-b-0 h-1/6 w-full" style={{ background: color2() }}></div>
+						</Show>
+						<div
+							class="h-5/6 w-full flex items-center justify-center"
+							style={style}
+						>
+							{content}
+						</div>
+					</div>
+				</div>
+				<p class="text-sm text-center">{title}</p>
+			</div>
+		</div>
+	)
+
+
 	return (
 		<div class="p-2" ref={root}>
 			<div class="overflow-hidden w-[65px] p-4 bg-background border-2 border-primary">
-				<div
-					class="flex group/hov flex-col space-y-4 overflow-x-visible relative transition duration-200 ease-out hover:translate-x-2 cursor-pointer "
-					onClick={() => setStore("showColorMenu", !store.showColorMenu)}
-				>
-					{/* colors menu toggle */}
-					<div>
-						<div class="icon flex flex-col justify-center items-center z-10 bg-accent aspect-square group-hover/hov:bg-red-500 pointer-events-auto">
-							<div class="flex flex-col size-full p-2">
-								<div class="border-b-0 h-1/6 w-full" style={{ background: color2() }}></div>
-								<div
-									class="h-5/6 w-full flex items-center justify-center"
-									style={{
-										background: color1(),
-										color: color3() ?? "var(--color-foreground)"
-									}}
-								>
-									A
-								</div>
-							</div>
-						</div>
-						<p class="text-sm text-center">colors</p>
-					</div>
-				</div>
+				{styleButton("Colors", "A", () => setStore("showColorMenu", !store.showColorMenu), {
+					background: color1(),
+					color: color3() ?? "var(--color-foreground)"
+				})}
 
 				<Show when={showTitleToggle()}>
-					<div
-						class="flex group/hov flex-col space-y-4 overflow-x-visible relative transition duration-200 ease-out hover:translate-x-2 cursor-pointer "
-						onClick={toggleTitles}
-					>
-						<div>
-							<div class="icon flex flex-col justify-center items-center z-10 bg-accent aspect-square group-hover/hov:bg-red-500 pointer-events-auto">
-								<div class="flex flex-col size-full p-2">
-									<div class="border-b-0 h-1/6 w-full" ></div>
-									<div
-										class="h-5/6 w-full flex items-center justify-center"
-									>
-										T
-									</div>
-								</div>
-							</div>
-							<p class="text-sm text-center">Title</p>
-						</div>
-					</div>
+					{styleButton("Title", "T", toggleTitles)}
 				</Show>
 
 				<Show when={showDescToggle()}>
-					<div
-						class="flex group/hov flex-col space-y-4 overflow-x-visible relative transition duration-200 ease-out hover:translate-x-2 cursor-pointer "
-						onClick={toggleDescs}
-					>
-						<div>
-							<div class="icon flex flex-col justify-center items-center z-10 bg-accent aspect-square group-hover/hov:bg-red-500 pointer-events-auto">
-								<div class="flex flex-col size-full p-2">
-									<div class="border-b-0 h-1/6 w-full" ></div>
-									<div
-										class="h-5/6 w-full flex items-center justify-center"
-									>
-										D
-									</div>
-								</div>
-							</div>
-							<p class="text-sm text-center">Desc</p>
-						</div>
-					</div>
+					{styleButton("Desc", "D", toggleDescs)}
 				</Show>
 
 				<Show when={showBoardToggle()}>
-					<div
-						class="flex group/hov flex-col space-y-4 overflow-x-visible relative transition duration-200 ease-out hover:translate-x-2 cursor-pointer "
-						onClick={(e: MouseEvent) => {
-							// TODO here we show a modal full of icons
-							console.log("fewiufhwqeoiufhwpoeuifhwpioeufhowieufhwipleuhf")
-							pickSvg(e)
-						}}
-					>
-						<div>
-							<div class="icon flex flex-col justify-center items-center z-10 bg-accent aspect-square group-hover/hov:bg-red-500 pointer-events-auto">
-								<div class="flex flex-col size-full p-2">
-									<div class="border-b-0 h-1/6 w-full" ></div>
-									<div
-										class="h-5/6 w-full flex items-center justify-center"
-									>
-										{/* add when is selected otherwise keep empty */}
+					{styleButton("Icon", undefined, (e: MouseEvent) => { pickSvg(e) })}
+					{styleButton("Image", <FaSolidImage />, () => setImgs())}
+				</Show>
 
-									</div>
-								</div>
-							</div>
-							<p class="text-sm text-center">icon</p>
-						</div>
-					</div>
-					<div
-						class="flex group/hov flex-col space-y-4 overflow-x-visible relative transition duration-200 ease-out hover:translate-x-2 cursor-pointer "
-						onClick={() => setImgs()}
-					>
-						<div>
-							<div class="icon flex flex-col justify-center items-center z-10 bg-accent aspect-square group-hover/hov:bg-red-500 pointer-events-auto">
-								<div class="flex flex-col size-full p-2">
-									<div class="border-b-0 h-1/6 w-full" ></div>
-									<div
-										class="h-5/6 w-full flex items-center justify-center"
-									>
-										<FaSolidImage />
-									</div>
-								</div>
-							</div>
-							<p class="text-sm text-center">image</p>
-						</div>
-					</div>
+				<Show when={showBoardTable()}>
+					{styleButton("filtering", <FaSolidFilter />, (e: MouseEvent) => { /* here set the table filtering to ON */ })}
 				</Show>
 			</div >
 

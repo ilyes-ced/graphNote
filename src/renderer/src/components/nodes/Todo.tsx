@@ -429,7 +429,7 @@ const TaskItem = (props: TaskItemProps) => {
 	)
 }
 
-const Checkbox = (props: { checked: boolean; onToggle: (checked: boolean) => void }) => {
+export const Checkbox = (props: { checked: boolean; onToggle: (checked: boolean) => void }) => {
 	return (
 		<label class="checkbox-check flex items-center cursor-pointer relative">
 			<input

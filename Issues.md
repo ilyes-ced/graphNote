@@ -170,6 +170,19 @@
 - [ ] board node: icon takes column text color when nested
 - [ ] better youtube vid download status
 - [ ] add editing doc,vid,audio file names
+- [ ] Table:
+  - [ ] implement the update functions
+    - [ ] add rows 
+    - [ ] add cols
+    - [ ] cell edits
+    - [ ] delete rows
+    - [ ] sorting
+    - [ ] delete cols
+    - [ ] change col type
+  - [ ] reorder cols
+  - [ ] reorder rows
+  - [ ] pagination
+
 
 
 # extra features
