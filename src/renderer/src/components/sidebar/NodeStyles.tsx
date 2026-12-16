@@ -1,5 +1,5 @@
 import { setStore, store } from "../../shared/store"
-import { findNodeById, getActiveBoardId, toggleDesc, toggleTitle, updateBoardImg, updateTableFilter } from "../../shared/update"
+import { findNodeById, getActiveBoardId, toggleDesc, toggleTitle, updateBoardImg, updateTableFilter, updateTierImgDesc } from "../../shared/update"
 import { JSX, Show, createEffect, createSignal, onMount } from "solid-js"
 import { NodeType } from "../../types"
 import { FaSolidImage, FaSolidFilter } from 'solid-icons/fa'
@@ -16,6 +16,7 @@ export default () => {
 	const [showDescToggle, setShowDescToggle] = createSignal(false)
 	const [showBoardToggle, setShowBoardToggle] = createSignal(false)
 	const [showBoardTable, setShowBoardTable] = createSignal(false)
+	const [showTierListImgDesc, setShowTierListImgDesc] = createSignal(false)
 
 	const [top, setTop] = createSignal(0)
 
@@ -57,6 +58,9 @@ export default () => {
 			if (selectedNodes.every((node) => node.type === NodeType.Table)) {
 				setShowBoardTable(true)
 			}
+			if (selectedNodes.every((node) => node.type === NodeType.TierList)) {
+				setShowTierListImgDesc(true)
+			}
 		})
 	})
 
@@ -75,6 +79,12 @@ export default () => {
 	const toggleFilter = () => {
 		store.selectedNodes.forEach((node) => {
 			updateTableFilter(node)
+		})
+	}
+
+	const toggleTierImgDesc = () => {
+		store.selectedNodes.forEach((node) => {
+			updateTierImgDesc(node)
 		})
 	}
 
@@ -157,6 +167,12 @@ export default () => {
 				<Show when={showBoardTable()}>
 					{styleButton("filtering", <FaSolidFilter />, (e: MouseEvent) => { toggleFilter() })}
 				</Show>
+
+				<Show when={showTierListImgDesc()}>
+					{styleButton("Img Desc", "D", (e: MouseEvent) => { toggleTierImgDesc() })}
+				</Show>
+
+
 			</div >
 
 			<StylesModal top={top()} />

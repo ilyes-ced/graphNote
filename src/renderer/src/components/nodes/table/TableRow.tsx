@@ -91,7 +91,7 @@ export default function (props: { row: Row; cols: Column[] }) {
             <For each={props.cols}>
                 {(col) => (
                     <td
-                        class="whitespace-nowrap border-2 border-card bg-background px-2 py-1 outline-none h-px"
+                        class="whitespace-nowrap border-2 border-card bg-background px-2 py-1 outline-none h-px "
                         classList={{ "overflow-hidden text-ellipsis": col.typeDef === ColumnType.String }}
                     >
                         <Switch fallback={<div>Not Found</div>}>
@@ -108,7 +108,11 @@ export default function (props: { row: Row; cols: Column[] }) {
                                 />
                             </Match>
                             <Match when={col.typeDef === ColumnType.Boolean}>
-                                <div class="cursor-pointer">{props.row[col.key] ? "True" : "False"}</div>
+                                <div class="size-fit">
+                                    <Checkbox checked={props.row[col.key]} onToggle={(checked) => {
+                                        //TODO: check all rows
+                                    }} />
+                                </div>
                             </Match>
                             <Match when={col.typeDef === ColumnType.Date}>
                                 <input

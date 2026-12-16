@@ -171,7 +171,7 @@ const TableHead = (props: {
 }) => {
 	return (
 		<tr class="">
-			<th class="relative whitespace-nowrap border-2 border-card bg-secondary text-left px-2 py-1">
+			<th class="relative whitespace-nowrap border-2 border-card bg-background text-left px-2 py-1">
 				<Checkbox checked={false} onToggle={(checked) => {
 					//TODO: check all rows
 				}} />
@@ -179,17 +179,17 @@ const TableHead = (props: {
 
 			<For each={props.cols}>
 				{(col, index) => (
-					<th class="relative whitespace-nowrap border-2 border-card bg-secondary text-left px-2 py-1">
+					<th class="relative whitespace-nowrap border-2 border-card bg-background text-left px-2 py-1">
 						<div class="flex flex-col">
 							<div class="flex items-stretch justify-between">
 								<div
-									class="px-2 hover:bg-background cursor-pointer"
+									class="px-2 hover:bg-card cursor-pointer"
 									onClick={() => {
 										//TODO: here we can change the type of the column 
 									}}
 								>{col.title}</div>
 								<button
-									class="flex items-center px-2 hover:bg-background cursor-pointer ml-2"
+									class="flex items-center px-2 hover:bg-card cursor-pointer ml-2"
 									onClick={() => {
 										//TODO:  set  the col order
 									}}
@@ -241,9 +241,9 @@ const TableHead = (props: {
 				)}
 			</For>
 
-			<th class="relative whitespace-nowrap border-2 border-card bg-secondary text-left px-2 py-1">
+			<th class="relative whitespace-nowrap border-2 border-card bg-background text-left px-2 py-1">
 				<button
-					class="w-full px-2 py-1 outline-none hover:bg-background transition-colors text-center cursor-pointer"
+					class="w-full px-2 py-1 outline-none hover:bg-card transition-colors text-center cursor-pointer"
 					onClick={() => {
 						//TODO: add row
 					}}

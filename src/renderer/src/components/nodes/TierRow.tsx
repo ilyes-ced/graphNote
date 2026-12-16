@@ -11,6 +11,7 @@ export default function TierRow(props: {
     tier: Tier
     index: number
     selected: number[]                                  // selected image indices in this tier
+    showImgDesc: boolean
     onSelect: (imgIndex: number, additive: boolean) => void
     onClearSelection: () => void
     onMoveImages: (payload: DragPayload, insertAt: number) => void
@@ -88,7 +89,7 @@ export default function TierRow(props: {
             >
                 <div ref={imgBox} class="flex flex-row flex-wrap gap-1 p-1">
                     <For each={props.tier.imgPaths ?? []}>
-                        {(path, i) => (
+                        {({ path, desc }, i) => (
                             <div
                                 draggable={true}
                                 class="cursor-grab"
@@ -109,7 +110,7 @@ export default function TierRow(props: {
                                     e.dataTransfer!.effectAllowed = "move"
                                 }}
                             >
-                                <TierImage path={path} />
+                                <TierImage path={path} desc={desc} showDesc={props.showImgDesc} />
                             </div>
                         )}
                     </For>
@@ -142,13 +143,12 @@ export default function TierRow(props: {
 
 
 
-function TierImage(props: { path: string }) {
+function TierImage(props: { path: string, desc: string, showDesc: boolean }) {
     const [src, setSrc] = createSignal("")
 
     createEffect(() => {
         const path = props.path          // tracked, reloads if the path changes
         let cancelled = false
-
             ; (async () => {
                 try {
                     const data = await readImage(path)
@@ -157,13 +157,17 @@ function TierImage(props: { path: string }) {
                     if (!cancelled) setSrc(await readImage("image/placeholder.png"))
                 }
             })()
-
         onCleanup(() => (cancelled = true))
     })
 
     return (
         <Show when={src()}>
-            <img src={src()} class="tierRowImage w-40 object-cover" draggable={false} />
+            <div class="bg-background">
+                <img src={src()} class="tierRowImage w-40 object-cover" draggable={false} />
+                <Show when={props.showDesc}>
+                    <div contentEditable class="p-1 px-2 w-40 outline-none cursor-text">{props.desc}</div>
+                </Show>
+            </div>
         </Show>
     )
 }

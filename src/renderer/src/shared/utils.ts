@@ -145,7 +145,7 @@ const recieveDragNDropFileTierlist = (files: Payload["files"], rowId: string) =>
 			//todo here we change the tierlist data
 			console.log("file type:", result.path)
 			const ids = rowId.split("-")
-			tierListAddImg(ids[0], Number(ids[1]), result.path)
+			tierListAddImg(ids[0], Number(ids[1]), { path: result.path, desc: "" })
 		} else {
 			console.error("failed to save file:", result.path)
 		}

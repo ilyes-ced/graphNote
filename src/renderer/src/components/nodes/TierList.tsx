@@ -19,7 +19,7 @@ export default (node: TierListProps) => {
         console.log(nodeId, index, files)
     }
 
-    const commit = (lists: string[][]) =>
+    const commit = (lists: { path: string, desc: string }[][]) =>
         commitTiers(snapshot().map((t, i) => ({ ...t, imgPaths: lists[i] })))
 
     const select = (tier: number, i: number, additive: boolean) => {
@@ -121,6 +121,7 @@ export default (node: TierListProps) => {
                                 nodeId={node.id}
                                 tier={tier}
                                 index={index()}
+                                showImgDesc={node.showImgDesc}
                                 selected={sel()?.tier === index() ? sel()!.idx : []}
                                 onSelect={(i, additive) => select(index(), i, additive)}
                                 onClearSelection={() => setSel(null)}

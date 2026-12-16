@@ -16,7 +16,7 @@ type Tier = {
 	id: number;
 	tier: string;
 	color: string;
-	imgPaths: string[]; //? image paths
+	imgPaths: { path: string, desc: string }[]; //? image paths
 };
 
 enum NodeType {
@@ -173,6 +173,7 @@ interface TierList extends Node, ChildNode {
 	showTitle: boolean
 	showDescription: boolean
 	tiers: Tier[]
+	showImgDesc: boolean
 }
 
 interface Arrow extends Node, ChildNode { }

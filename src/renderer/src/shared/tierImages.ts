@@ -17,7 +17,7 @@ export function moveImgs(
     indices: number[],
     toTier: number,
     insertAt: number
-): string[][] {
+): { path: string, desc: string }[][] {
     const lists = copyLists(tiers)
     const sorted = [...new Set(indices)].sort((a, b) => a - b)
     const moved = sorted.map((i) => lists[fromTier][i])
@@ -30,7 +30,7 @@ export function moveImgs(
     return lists
 }
 
-export function removeImgs(tiers: Tier[], tier: number, indices: number[]): string[][] {
+export function removeImgs(tiers: Tier[], tier: number, indices: number[]): { path: string, desc: string }[][] {
     const lists = copyLists(tiers)
     lists[tier] = lists[tier].filter((_, i) => !indices.includes(i))
     return lists

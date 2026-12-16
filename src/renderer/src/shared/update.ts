@@ -334,6 +334,16 @@ const updateTableFilter = (nodeId: string) => {
 	saveChanges()
 }
 
+const updateTierImgDesc = (nodeId: string) => {
+	const activeBoardId = getActiveBoardId()
+	const boardNodes = store.nodes[activeBoardId] ?? []
+	const index = boardNodes.findIndex((n) => n.id === nodeId)
+	if (index !== -1) {
+		setStore("nodes", activeBoardId, index, "showImgDesc", !store.nodes[activeBoardId][index].showImgDesc)
+	}
+	saveChanges()
+}
+
 //? update position of a nested node
 const updateChildPosition = (nodeId: string, x: number, y: number) => {
 	// find active board id
@@ -721,6 +731,7 @@ const generateNewNode = (type: NodeType, x: number, y: number): NodeUnion => {
 				showTitle: false,
 				showDescription: false,
 				width: 1000,
+				showImgDesc: false,
 				tiers: [
 					{
 						id: 0,
@@ -1436,5 +1447,5 @@ export {
 
 	setTiers, clone, updateEdge, updateMovingPosition,
 	getActiveBoardId, findNodeById, findEdgeById, findParentIdByNodeId,
-	updateTableFilter,
+	updateTableFilter, updateTierImgDesc
 }
