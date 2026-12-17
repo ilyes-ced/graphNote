@@ -41,7 +41,9 @@ enum NodeType {
 	Drawing = "Drawing",
 	Sketch = "Sketch",
 	Color = "Color",
-	Image = "Image"
+	Image = "Image",
+
+	Mermaid = "Mermaid"
 }
 
 interface BaseNode {
@@ -197,6 +199,15 @@ interface Audio extends Node, ChildNode {
 	description?: string
 }
 
+
+interface Mermaid extends Node, ChildNode {
+	graph: string
+	title: string
+	description: string
+	showTitle: boolean
+	showDescription: boolean
+}
+
 ////////////////////////////////////////////////
 
 enum EdgeType {
@@ -237,7 +248,7 @@ interface Edge {
 
 ////////////////////////////////////////////////
 
-type NodeUnion = Note | Comment | Todo | Table | Url | Activity | Arrow | Board | Column | Code | Document | Video | Audio | Upload | Drawing | Sketch | Color | Image
+type NodeUnion = Note | Comment | Todo | Table | Url | Activity | Arrow | Board | Column | Code | Document | Video | Audio | Upload | Drawing | Sketch | Color | Image | Mermaid
 
 export { NodeType, ColumnType, EdgeType }
 export type {
@@ -264,7 +275,8 @@ export type {
 	Document,
 	Video,
 	Audio,
-	Tier
+	Tier,
+	Mermaid
 }
 
 /*

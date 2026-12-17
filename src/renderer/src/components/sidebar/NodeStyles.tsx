@@ -1,5 +1,5 @@
 import { setStore, store } from "../../shared/store"
-import { findNodeById, getActiveBoardId, toggleDesc, toggleTitle, updateBoardImg, updateTableFilter, updateTierImgDesc } from "../../shared/update"
+import { findNodeById, getActiveBoardId, toggleDesc, toggleTitle, updateBoardImg, updateTableFilter, updateTierShowImgDesc } from "../../shared/update"
 import { JSX, Show, createEffect, createSignal, onMount } from "solid-js"
 import { NodeType } from "../../types"
 import { FaSolidImage, FaSolidFilter } from 'solid-icons/fa'
@@ -84,7 +84,7 @@ export default () => {
 
 	const toggleTierImgDesc = () => {
 		store.selectedNodes.forEach((node) => {
-			updateTierImgDesc(node)
+			updateTierShowImgDesc(node)
 		})
 	}
 

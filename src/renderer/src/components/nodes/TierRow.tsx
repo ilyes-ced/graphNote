@@ -2,8 +2,9 @@ import { createEffect, createSignal, For, onCleanup, Show } from "solid-js"
 import { IoSettingsSharp } from "solid-icons/io"
 import { FaSolidChevronDown, FaSolidChevronUp } from "solid-icons/fa"
 import { Tier } from "../../types"
-import { readImage } from "../../shared/utils"
+import { debounce, readImage } from "../../shared/utils"
 import { IMG_MIME, DragPayload } from "../../shared/tierImages"
+import { updateTierImgDesc } from "../../shared/update"
 
 export default function TierRow(props: {
     id: string
@@ -110,7 +111,7 @@ export default function TierRow(props: {
                                     e.dataTransfer!.effectAllowed = "move"
                                 }}
                             >
-                                <TierImage path={path} desc={desc} showDesc={props.showImgDesc} />
+                                <TierImage path={path} desc={desc} showDesc={props.showImgDesc} tierIndex={props.index} index={i()} nodeId={props.nodeId} />
                             </div>
                         )}
                     </For>
@@ -143,8 +144,15 @@ export default function TierRow(props: {
 
 
 
-function TierImage(props: { path: string, desc: string, showDesc: boolean }) {
+function TierImage(props: { path: string, desc: string, showDesc: boolean, tierIndex: number, index: number, nodeId: string }) {
     const [src, setSrc] = createSignal("")
+
+    const updateImgDesc = debounce((newValue: string) => {
+        console.log("Debounced update:", newValue)
+        console.log("content:", newValue)
+        console.log("index:", props.index)
+        updateTierImgDesc(props.nodeId, newValue, props.tierIndex, props.index)
+    }, 300)
 
     createEffect(() => {
         const path = props.path          // tracked, reloads if the path changes
@@ -165,7 +173,9 @@ function TierImage(props: { path: string, desc: string, showDesc: boolean }) {
             <div class="bg-background">
                 <img src={src()} class="tierRowImage w-40 object-cover" draggable={false} />
                 <Show when={props.showDesc}>
-                    <div contentEditable class="p-1 px-2 w-40 outline-none cursor-text">{props.desc}</div>
+                    <div contentEditable class="p-1 px-2 w-40 outline-none cursor-text"
+                        onInput={(e) => updateImgDesc(e.currentTarget.textContent ?? "")}
+                    >{props.desc}</div>
                 </Show>
             </div>
         </Show>

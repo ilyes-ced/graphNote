@@ -384,6 +384,16 @@ export default (props: any) => {
                <svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height} "viewBox="0 0 32 24" fill="${icon_bg}"><g fill="${icon_bg}" fill-rule="evenodd"><rect width="32" height="24" rx="2"/><rect width="5.149" height="4.56" x="2" y="2" ry=".839" style="fill:#ff2056;stroke-width:.966648"/><rect width="5.149" height="4.56" x="2" y="7.13" ry=".839" style="fill:#f54a00;stroke-width:.966694"/><rect width="5.149" height="4.56" x="2" y="12.26" ry=".839" style="fill:#fd9a00;stroke-width:.966694"/><rect width="5.149" height="4.56" x="2" y="17.391" ry=".839" style="fill:#00bc7d;stroke-width:.966694"/><rect width="5.149" height="4.56" x="7.713" y="2" ry=".839" style="fill:#ff2056;stroke-width:.966648"/><rect width="5.149" height="4.56" x="7.713" y="7.13" ry=".839" style="fill:#f54a00;stroke-width:.966694"/><rect width="5.149" height="4.56" x="7.713" y="12.26" ry=".839" style="fill:#fd9a00;stroke-width:.966694"/><rect width="5.149" height="4.56" x="7.713" y="17.391" ry=".839" style="fill:#00bc7d;stroke-width:.966694"/><rect width="5.149" height="4.56" x="13.425" y="1.958" ry=".839" style="fill:#3D3D3D;stroke-width:.966648"/><rect width="5.149" height="4.56" x="13.425" y="7.088" ry=".839" style="fill:#f54a00;stroke-width:.966694"/><rect width="5.149" height="4.56" x="13.425" y="12.218" ry=".839" style="fill:#fd9a00;stroke-width:.966694"/><rect width="5.149" height="4.56" x="13.425" y="17.348" ry=".839" style="fill:#3D3D3D;stroke-width:.966694"/><rect width="5.149" height="4.56" x="19.138" y="1.958" ry=".839" style="fill:#3D3D3D;stroke-width:.966648"/><rect width="5.149" height="4.56" x="19.138" y="7.088" ry=".839" style="fill:#f54a00;stroke-width:.966694"/><rect width="5.149" height="4.56" x="19.138" y="12.218" ry=".839" style="fill:#3D3D3D;stroke-width:.966694"/><rect width="5.149" height="4.56" x="19.138" y="17.348" ry=".839" style="fill:#3D3D3D;stroke-width:.966694"/><rect width="5.149" height="4.56" x="24.851" y="1.951" ry=".839" style="fill:#3D3D3D;stroke-width:.966648"/><rect width="5.149" height="4.56" x="24.851" y="7.081" ry=".839" style="fill:#f54a00;stroke-width:.966694"/><rect width="5.149" height="4.56" x="24.851" y="12.211" ry=".839" style="fill:#3D3D3D;stroke-width:.966694"/><rect width="5.149" height="4.56" x="24.851" y="17.342" ry=".839" style="fill:#3D3D3D;stroke-width:.966694"/></g></svg>
             `
         },
+        mermaid: {
+            width: width,
+            height: height,
+            svg: `
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 600 600">
+                    <path fill="#FF3670" d="M600 103.6v392.8c0 57.2-46.4 103.6-103.6 103.6H103.6A103.6 103.6 0 0 1 0 496.4V103.6C0 46.4 46.4 0 103.6 0h392.8C553.6 0 600 46.4 600 103.6"/>
+                    <path fill="#fff" d="M498.8 136A203 203 0 0 0 300 269.4a203 203 0 0 0-198.8-133.2A203 203 0 0 0 189.4 312c29.6 20.3 47.3 54 47.2 90v62h126.8v-62.3a109 109 0 0 1 47.2-89.9A203 203 0 0 0 498.8 136"/>
+                </svg>
+            `
+        },
     }
 
     let display_icon = icons[icon_name]

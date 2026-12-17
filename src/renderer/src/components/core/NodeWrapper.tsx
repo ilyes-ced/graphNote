@@ -60,6 +60,8 @@ const ignoredClasses = (
 				return {
 					classes: ["tierListModal", "tier_list_settings", "tier_list_chevron", "tierRowImage"]
 				}
+			case NodeType.Mermaid:
+				return { classes: ["edit_toggle"] }
 			default:
 				return {}
 		}
@@ -121,7 +123,7 @@ export default (node: nodeProps) => {
 				"node group/resize": !node.isChildNode,
 				selected_node: store.selectedNodes.has(node.node.id),
 				"group/collapse": node.node.type === NodeType.Column,
-				"group/edit": node.node.type === NodeType.Note,
+				"group/edit": node.node.type === NodeType.Note || node.node.type === NodeType.Mermaid,
 				"group/extend": node.node.type === NodeType.Url,
 				"flex flex-col justify-center items-center": node.node.type === NodeType.Board,
 				"flex flex-row justify-start p-2 pl-2.5": node.node.type === NodeType.Board && node.isChildNode

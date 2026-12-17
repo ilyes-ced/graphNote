@@ -1,4 +1,4 @@
-import { Board, Image, Color, Column, NodeType, NodeUnion, Note, Table, Task, Activity, Todo, Url, ColorType, Document, TierList, Tier, Edge, EdgeType, ColumnType } from "../types"
+import { Board, Image, Color, Column, NodeType, NodeUnion, Note, Table, Task, Activity, Todo, Url, ColorType, Document, TierList, Tier, Edge, EdgeType, ColumnType, Mermaid } from "../types"
 import { setStore, store } from "./store"
 import { saveChanges } from "./utils"
 import { actionsMiddleware } from "./actions"
@@ -334,7 +334,7 @@ const updateTableFilter = (nodeId: string) => {
 	saveChanges()
 }
 
-const updateTierImgDesc = (nodeId: string) => {
+const updateTierShowImgDesc = (nodeId: string) => {
 	const activeBoardId = getActiveBoardId()
 	const boardNodes = store.nodes[activeBoardId] ?? []
 	const index = boardNodes.findIndex((n) => n.id === nodeId)
@@ -771,6 +771,16 @@ const generateNewNode = (type: NodeType, x: number, y: number): NodeUnion => {
 					},
 				]
 			} as TierList
+		case NodeType.Mermaid:
+			return {
+				...base,
+				graph: "flowchart LR\n    Text[Diagram text] --> Engine[Mermaid]\n    Engine --> SVG[SVG]\n    Engine --> ASCII[ASCII / Unicode]",
+				title: "Title",
+				showTitle: false,
+				showDescription: false,
+				description: '{"type":"doc","content":[{"type":"paragraph","attrs":{"textAlign":null}}]}'
+			} satisfies Mermaid
+
 
 		default:
 			throw new Error(`Unsupported node type: ${type}`)
@@ -1370,6 +1380,44 @@ function updateBoardIcon(nodeId: string, iconName: string) {
 }
 
 
+function updateTierImgDesc(nodeId: string, newValue: string, tierIndex: number, imgIndex: number) {
+	const activeBoardId = getActiveBoardId()
+	const boardNodes = store.nodes[activeBoardId] ?? []
+	const index = boardNodes.findIndex((n) => n.id === nodeId)
+	if (index !== -1) {
+		setStore("nodes", activeBoardId, index, "tiers", tierIndex, "imgPaths", imgIndex, "desc", newValue)
+	}
+	saveChanges()
+}
+
+
+
+
+
+
+function updateNodeGraph(nodeId: string, newGraph: string) {
+	for (const [parentId, nodeList] of Object.entries(store.nodes)) {
+		const index = nodeList.findIndex((n) => n.id === nodeId)
+		if (index !== -1) {
+			const oldGraph = store.nodes[parentId][index].graph
+			console.log(oldGraph)
+			setStore("nodes", parentId, index, "graph", newGraph)
+			saveChanges()
+
+			return {
+				undo() {
+					setStore("nodes", parentId, index, "graph", null)
+					saveChanges()
+				},
+				redo() {
+					setStore("nodes", parentId, index, "graph", newGraph)
+					saveChanges()
+				}
+			}
+		}
+	}
+}
+
 
 //! very lazy behavior i know
 const wrappedUpdateNote = actionsMiddleware(updateNote)
@@ -1406,6 +1454,7 @@ const wrappedTierListAddImg = actionsMiddleware(tierListAddImg)
 const wrappedColumnToBoard = actionsMiddleware(columnToBoard)
 const wrappedUpdateBoardImg = actionsMiddleware(updateBoardImg)
 const wrappedUpdateBoardIcon = actionsMiddleware(updateBoardIcon)
+const wrappedUpdateNodeGraph = actionsMiddleware(updateNodeGraph)
 
 
 
@@ -1444,8 +1493,9 @@ export {
 	wrappedColumnToBoard as columnToBoard,
 	wrappedUpdateBoardImg as updateBoardImg,
 	wrappedUpdateBoardIcon as updateBoardIcon,
+	wrappedUpdateNodeGraph as updateNodeGraph,
 
 	setTiers, clone, updateEdge, updateMovingPosition,
 	getActiveBoardId, findNodeById, findEdgeById, findParentIdByNodeId,
-	updateTableFilter, updateTierImgDesc
+	updateTableFilter, updateTierShowImgDesc, updateTierImgDesc
 }

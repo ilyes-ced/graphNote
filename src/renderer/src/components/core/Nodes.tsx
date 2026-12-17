@@ -15,6 +15,8 @@ import Video from "../nodes/Video"
 import Audio from "../nodes/Audio"
 import NodeWrapper from "./NodeWrapper"
 import TierList from "../nodes/TierList"
+import Mermaid from "../nodes/Mermaid"
+import mermaid from "mermaid"
 
 export default () => {
 	onMount(() => {
@@ -43,6 +45,10 @@ export default () => {
 				height: Math.max(maxHeight / store.viewport.scale, store.viewport.height)
 			})
 		}, 1000)
+
+
+
+		mermaid.initialize({ startOnLoad: false, securityLevel: "strict" }) // once, at module level
 	})
 
 	return (
@@ -90,6 +96,9 @@ export default () => {
 									</Match>
 									<Match when={node.type === NodeType.TierList}>
 										<TierList {...node} />
+									</Match>
+									<Match when={node.type === NodeType.Mermaid}>
+										<Mermaid {...node} />
 									</Match>
 								</Switch>
 							</NodeWrapper>

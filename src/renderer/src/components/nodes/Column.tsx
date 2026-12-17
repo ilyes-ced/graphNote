@@ -13,14 +13,13 @@ import Color from "../nodes/Color"
 import Activity from "../nodes/Activity"
 import Document from "../nodes/Document"
 import EditableTitle from "./EditableTitle"
+import Mermaid from "./Mermaid"
 
 export default (node: Column) => {
 	return (
 		<div class="content flex flex-col p-2">
 			<div
-				class="collapse_icon self-end w-6 h-6 collapse_icon cursor-pointer flex justify-center items-center hover:bg-background/40 border border-transparent hover:border-border opacity-0 group-hover/collapse:opacity-100 
-           pointer-events-none group-hover/collapse:pointer-events-auto 
-           transition-all duration-200 ease-in-out"
+				class="collapse_icon self-end w-6 h-6 cursor-pointer flex justify-center items-center hover:bg-background/40 border border-transparent hover:border-border opacity-0 group-hover/collapse:opacity-100 pointer-events-none group-hover/collapse:pointer-events-auto transition-all duration-200 ease-in-out"
 			>
 				<Svg width={16} height={16} classes="" icon_name={"collapse"} />
 			</div>
@@ -66,6 +65,9 @@ export default (node: Column) => {
 											</Match>
 											<Match when={child_node.type === NodeType.Document}>
 												<Document {...child_node} />
+											</Match>
+											<Match when={node.type === NodeType.Mermaid}>
+												<Mermaid {...node} />
 											</Match>
 										</Switch>
 									</NodeWrapper>

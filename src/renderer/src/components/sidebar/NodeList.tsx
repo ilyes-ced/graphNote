@@ -30,7 +30,9 @@ const icons = [
 	{ name: "image", width: 32, height: 32 },
 
 	{ name: "activity", width: 32, height: 24 },
-	{ name: "tierList", width: 32, height: 24 }
+	{ name: "tierList", width: 32, height: 24 },
+
+	{ name: "mermaid", width: 32, height: 32 }
 ]
 
 const startDragging = (type: string) => (e: MouseEvent) => {
@@ -110,6 +112,8 @@ const findType = (type: string): NodeType => {
 			return NodeType.Activity
 		case "tierList":
 			return NodeType.TierList
+		case "mermaid":
+			return NodeType.Mermaid
 		default:
 			throw new Error(`Unsupported node type: ${type}`)
 	}
