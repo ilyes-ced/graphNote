@@ -5,39 +5,108 @@ import { MdFillEdit } from "solid-icons/md";
 import DOMPurify from "dompurify";
 import EditableTitle from "./EditableTitle";
 import { Mermaid as MermaidType } from "../../types"
-
-import { EditorView, basicSetup } from 'codemirror';
-import { mermaid as mermaidLSC } from '@mermaid-js/language-service-codemirror';
 import { debounce } from "../../shared/utils";
 import { updateNodeGraph, updateNodeWidth } from "../../shared/update";
-
+import * as monaco from 'monaco-editor';
 
 type MermaidProps = MermaidType & {
     is_child?: boolean
 }
 
+/**
+ * 
+rgb(9, 9, 11)      #09090B
+rgb(250, 250, 250) #FAFAFA
+rgb(255, 100, 103) #FF6467
+rgb(245, 74, 0)    #F54A00
+rgb(20, 71, 230)   #1447E6
+rgb(0, 188, 125)   #00BC7D
+rgb(253, 154, 0)   #FD9A00
+rgb(173, 70, 255)  #AD46FF
+rgb(255, 32, 86)   #FF2056
+*/
 
+monaco.editor.defineTheme("app-dark", {
+    base: "vs-dark",      // "vs" | "vs-dark" | "hc-black"
+    inherit: true,        // keep the base theme's rules and fill in the rest
+    rules: [
+        // foreground has no leading "#"
+        { token: "keyword", foreground: "F54A00" },
+        { token: "operator", foreground: "1447E6" },
+        { token: "string", foreground: "00BC7D" },
+        { token: "comment", foreground: "7f848e", fontStyle: "FD9A00" },
+        { token: "delimiter.bracket", foreground: "ff0000" },
+    ],
+    colors: {
+        "editor.background": "#09090B",
+        "editor.foreground": "#FAFAFA",
+
+        // selection
+        "editor.selectionBackground": "#3b82f666",
+        "editor.inactiveSelectionBackground": "#3b82f633",
+        "editor.selectionHighlightBackground": "#3b82f633", // other matches of the selected text
+
+        // current line
+        "editor.lineHighlightBackground": "#ffffff0a",
+        "editor.lineHighlightBorder": "#00000000",
+
+        // caret and gutter
+        "editorCursor.foreground": "#3b82f6",
+        "editorLineNumber.foreground": "#64748b",
+        "editorLineNumber.activeForeground": "#e2e8f0",
+        "editorGutter.background": "#09090B",
+
+        // indent guides, widgets, scrollbar
+        "editorIndentGuide.background1": "#ffffff14",
+        "scrollbarSlider.background": "#ffffff1a",
+        "scrollbarSlider.hoverBackground": "#ffffff33",
+        "focusBorder": "#00000000", // removes the focus outline
+    },
+})
+
+
+import { registerMermaid } from '@mermaid-js/language-service-monaco';
 function CodeEditor(props: { value: string; onChange: (v: string) => void }) {
     let parent!: HTMLDivElement
-    let view: EditorView | undefined
+    let editor: monaco.editor.IStandaloneCodeEditor | undefined
+    const [height, setHeight] = createSignal(200)
 
     onMount(async () => {
-        const lsc = await mermaidLSC()
-        view = new EditorView({
-            doc: props.value, // read once, don't feed changes back in
-            extensions: [
-                basicSetup,
-                lsc,
-                EditorView.updateListener.of((u) => {
-                    if (u.docChanged) props.onChange(u.state.doc.toString())
-                }),
-            ],
-            parent,
-        })
-    })
-    onCleanup(() => view?.destroy())
+        await registerMermaid(monaco)
+        editor = monaco.editor.create(parent, {
+            value: props.value, // read once, don't feed changes back in
+            language: "mermaid",
+            theme: "app-dark",
+            automaticLayout: true,
+            minimap: { enabled: true },
+            scrollBeyondLastLine: false,
+            fontSize: 14,
+            tabSize: 2,
 
-    return <div ref={parent} class="border border-border cursor-text" />
+            lineNumbers: "on",
+            lineNumbersMinChars: 2,   // main fix, default is 5
+            lineDecorationsWidth: 6,  // gap between numbers and code, default 10
+            glyphMargin: false,       // removes the icon column
+            folding: false,           // removes the fold arrow column
+        })
+
+        editor.onDidChangeModelContent(() => props.onChange(editor!.getValue()))
+
+        // auto-grow with content (Monaco needs an explicit container height)
+        editor.onDidContentSizeChange((e) =>
+            setHeight(Math.min(Math.max(e.contentHeight, 120), 600))
+        )
+    })
+
+    onCleanup(() => editor?.dispose())
+
+    return (
+        <div
+            ref={parent}
+            class="mermaidTextEditor  border-border"
+            style={{ height: `${height()}px` }}
+        />
+    )
 }
 
 
@@ -108,9 +177,11 @@ export default (node: MermaidProps) => {
                 <Match when={!showDiagram()}>
                     <CodeEditor value={node.graph} onChange={saveGraph} />
                     <Show when={error()}>
-                        <pre class="mt-2 text-sm text-red-400 whitespace-pre-wrap">{error()}</pre>
+                        <pre class="mt-2 text-sm text-destructive whitespace-pre-wrap">{error()}</pre>
                     </Show>
-                    <div class="mt-3 w-full overflow-x-auto" innerHTML={svg()} />
+                    <div class="">
+                        <div class="mt-3 w-full overflow-x-auto" innerHTML={DOMPurify.sanitize(svg(), { USE_PROFILES: { svg: true, svgFilters: true } })} />
+                    </div>
                 </Match>
             </Switch>
 

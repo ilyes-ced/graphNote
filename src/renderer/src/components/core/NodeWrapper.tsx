@@ -61,7 +61,7 @@ const ignoredClasses = (
 					classes: ["tierListModal", "tier_list_settings", "tier_list_chevron", "tierRowImage"]
 				}
 			case NodeType.Mermaid:
-				return { classes: ["edit_toggle"] }
+				return { classes: ["edit_toggle", "mermaidTextEditor"] }
 			default:
 				return {}
 		}

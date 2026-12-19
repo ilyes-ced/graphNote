@@ -182,6 +182,9 @@
   - [ ] reorder cols
   - [ ] reorder rows
   - [ ] pagination
+- [ ] drag end sometimes creates a new note node
+- [ ] pasting still create a node 
+- [ ] pasting to mermaidJs creates a new node
 
 
 

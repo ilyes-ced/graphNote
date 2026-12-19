@@ -98,7 +98,7 @@ export default function TableComponent(node: TableProps) {
 					<TableHead cols={node.cols} startResize={startResize} resetWidths={resetWidths} filter={node.filter} />
 				</thead>
 				<tbody>
-					<TableBody rows={node.rows} cols={node.cols} /><tr class="border-2 border-card bg-background">
+					<TableBody nodeId={node.id} rows={node.rows} cols={node.cols} /><tr class="border-2 border-card bg-background">
 						<td colSpan={node.cols.length + 2} class="">
 							<button
 								class="w-full px-2 py-1 outline-none hover:bg-accent transition-colors text-center cursor-pointer"
@@ -255,6 +255,6 @@ const TableHead = (props: {
 	)
 }
 
-const TableBody = (props: { rows: Row[]; cols: Column[] }) => {
-	return <For each={props.rows}>{(row) => <TableRow row={row} cols={props.cols} />}</For>
+const TableBody = (props: { nodeId: string, rows: Row[]; cols: Column[] }) => {
+	return <For each={props.rows}>{(row, index) => <TableRow nodeId={props.nodeId} index={index} row={row} cols={props.cols} />}</For>
 }

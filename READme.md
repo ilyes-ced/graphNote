@@ -35,6 +35,7 @@ A personal productivity app built with SolidJS and Electron, inspired by [Milano
 - Organizer nodes:
   - Columns (Container for other nodes)
   - Boards
+- MermaidJs graphs
 
 
 

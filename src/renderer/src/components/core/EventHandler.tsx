@@ -53,6 +53,7 @@ function isTextLikeElementFocused(): boolean {
 		if (el instanceof HTMLTextAreaElement) return !el.readOnly && !el.disabled
 		if (el instanceof HTMLElement) {
 			if (el.classList.contains("ProseMirror")) return el.isContentEditable
+			if (el.classList.contains("mermaidTextEditor")) return el.isContentEditable
 
 			if (el.isContentEditable || el.getAttribute("contenteditable") === "true") {
 				return true

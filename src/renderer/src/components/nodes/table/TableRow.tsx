@@ -4,9 +4,10 @@ import BadgeCell, { sampleBadges } from "./BadgeCell"
 import { Portal } from "solid-js/web"
 import { Column } from "../Table";
 import { Checkbox } from "../Todo";
+import { setRowChecked } from "../../../shared/update/table";
 
 
-export default function (props: { row: Row; cols: Column[] }) {
+export default function (props: { nodeId: string, index: number, row: Row; cols: Column[] }) {
     const [open, setOpen] = createSignal(false)
     const [mousePos, setMousePos] = createSignal({ x: 0, y: 0 })
     let modalRef: HTMLDivElement | undefined
@@ -85,7 +86,7 @@ export default function (props: { row: Row; cols: Column[] }) {
     return (
         <tr>
             <td class="whitespace-nowrap border-2 border-card bg-background px-2 py-1 outline-none h-px">
-                <Checkbox checked={props.row.checked} onToggle={(checked) => { }} />
+                <Checkbox checked={props.row.checked} onToggle={(checked) => { setRowChecked(props.nodeId, props.index, !checked) }} />
             </td>
 
             <For each={props.cols}>
