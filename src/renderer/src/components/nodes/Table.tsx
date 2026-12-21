@@ -1,4 +1,4 @@
-import { For, Match, Show, Switch, createSignal, onCleanup } from "solid-js"
+import { For, Match, Show, Switch, createMemo, createSignal, onCleanup } from "solid-js"
 import { ColumnType, Row, Table } from "../../types"
 import EditableTitle from "./EditableTitle"
 import TableRow from "./table/TableRow"
@@ -6,6 +6,7 @@ import Editor from "./Editor"
 import { TbOutlineArrowsSort } from 'solid-icons/tb'
 import { AiOutlineLeft, AiOutlineDoubleLeft, AiOutlineRight, AiOutlineDoubleRight } from 'solid-icons/ai'
 import { Checkbox } from "./Todo"
+import { deselectAllRows, selectAllRows, sortColumn } from "../../shared/update/table"
 
 type NewType = Table & {
 	is_child?: boolean
@@ -95,7 +96,7 @@ export default function TableComponent(node: TableProps) {
 				</Show>
 
 				<thead>
-					<TableHead cols={node.cols} startResize={startResize} resetWidths={resetWidths} filter={node.filter} />
+					<TableHead nodeId={node.id} cols={node.cols} rows={node.rows} startResize={startResize} resetWidths={resetWidths} filter={node.filter} />
 				</thead>
 				<tbody>
 					<TableBody nodeId={node.id} rows={node.rows} cols={node.cols} /><tr class="border-2 border-card bg-background">
@@ -164,17 +165,30 @@ export default function TableComponent(node: TableProps) {
 }
 
 const TableHead = (props: {
+	nodeId: string,
 	cols: Column[]
+	rows: Row[]
 	startResize: (e: MouseEvent, index: number) => void
 	resetWidths: () => void
 	filter: boolean
 }) => {
+	const [order, setOrder] = createSignal<"asc" | "desc" | null>(null)
+	const [orderColKey, setOrderColKey] = createSignal<string>("")
+
+	const allChecked = createMemo(
+		() => props.rows.length > 0 && props.rows.every((r) => r.checked)
+	)
+	const toggleAll = () => {
+		const command = allChecked()
+			? deselectAllRows(props.nodeId)
+			: selectAllRows(props.nodeId)
+		// push `command` onto your undo history here, or maybe not 
+	}
+
 	return (
 		<tr class="">
 			<th class="relative whitespace-nowrap border-2 border-card bg-background text-left px-2 py-1">
-				<Checkbox checked={false} onToggle={(checked) => {
-					//TODO: check all rows
-				}} />
+				<Checkbox checked={allChecked()} onToggle={toggleAll} />
 			</th>
 
 			<For each={props.cols}>
@@ -192,9 +206,22 @@ const TableHead = (props: {
 									class="flex items-center px-2 hover:bg-card cursor-pointer ml-2"
 									onClick={() => {
 										//TODO:  set  the col order
+										if (order() === "asc") {
+											sortColumn(props.nodeId, col.key, "desc")
+											setOrder("desc")
+										} else if (order() === "desc") {
+											sortColumn(props.nodeId, col.key, "asc")
+											setOrder("asc")
+										} else {
+											sortColumn(props.nodeId, col.key, "desc")
+											setOrder("desc")
+										}
+										setOrderColKey(col.key)
 									}}
 								>
-
+									<Show when={orderColKey() === col.key}>
+										<span class="text-sm opacity-20 pr-1 h-full flex items-end">{order()}</span>
+									</Show>
 									<TbOutlineArrowsSort />
 								</button>
 							</div>
@@ -251,10 +278,10 @@ const TableHead = (props: {
 					+ Row
 				</button>
 			</th>
-		</tr>
+		</tr >
 	)
 }
 
 const TableBody = (props: { nodeId: string, rows: Row[]; cols: Column[] }) => {
-	return <For each={props.rows}>{(row, index) => <TableRow nodeId={props.nodeId} index={index} row={row} cols={props.cols} />}</For>
+	return <For each={props.rows}>{(row, index) => <TableRow nodeId={props.nodeId} index={index()} row={row} cols={props.cols} />}</For>
 }

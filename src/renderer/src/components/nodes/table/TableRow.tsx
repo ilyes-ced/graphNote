@@ -86,7 +86,7 @@ export default function (props: { nodeId: string, index: number, row: Row; cols:
     return (
         <tr>
             <td class="whitespace-nowrap border-2 border-card bg-background px-2 py-1 outline-none h-px">
-                <Checkbox checked={props.row.checked} onToggle={(checked) => { setRowChecked(props.nodeId, props.index, !checked) }} />
+                <Checkbox checked={props.row.checked} onToggle={(checked) => { setRowChecked(props.nodeId, props.index, checked) }} />
             </td>
 
             <For each={props.cols}>

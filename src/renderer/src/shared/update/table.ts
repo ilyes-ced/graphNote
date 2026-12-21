@@ -84,9 +84,13 @@ const commit = (boardId: string, nodeId: string, before: Partial<Table>, after: 
 /** select or deselect ONE row */
 export const setRowChecked = (nodeId: string, rowIndex: number, checked: boolean): Command => {
     console.log("fffffffffffffffffffffffffffffffffffff")
+    console.log("fffffffffffffffffffffffffffffffffffff")
     const boardId = getActiveBoardId()
     const table = getTable(boardId, nodeId)
     const row = table?.rows[rowIndex]
+    console.log("fffffffffffffffffffffffffffffffffffff")
+    console.log(nodeId, rowIndex, checked)
+    console.log(row)
     if (!row || !!row.checked === checked) return NOOP
     console.log("fffffffffffffffffffffffffffffffffffff")
 
