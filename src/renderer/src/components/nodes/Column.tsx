@@ -14,6 +14,7 @@ import Activity from "../nodes/Activity"
 import Document from "../nodes/Document"
 import EditableTitle from "./EditableTitle"
 import Mermaid from "./Mermaid"
+import Reference from "./Reference"
 
 export default (node: Column) => {
 	return (
@@ -68,6 +69,9 @@ export default (node: Column) => {
 											</Match>
 											<Match when={node.type === NodeType.Mermaid}>
 												<Mermaid {...node} />
+											</Match>
+											<Match when={node.type === NodeType.Reference}>
+												<Reference {...node} />
 											</Match>
 										</Switch>
 									</NodeWrapper>

@@ -43,7 +43,9 @@ enum NodeType {
 	Color = "Color",
 	Image = "Image",
 
-	Mermaid = "Mermaid"
+	Mermaid = "Mermaid",
+
+	Reference = "Reference"
 }
 
 interface BaseNode {
@@ -177,6 +179,9 @@ interface TierList extends Node, ChildNode {
 	tiers: Tier[]
 	showImgDesc: boolean
 }
+interface Reference extends Node, ChildNode {
+	original_node: string
+}
 
 interface Arrow extends Node, ChildNode { }
 interface Code extends Node, ChildNode { }
@@ -248,7 +253,7 @@ interface Edge {
 
 ////////////////////////////////////////////////
 
-type NodeUnion = Note | Comment | Todo | Table | Url | Activity | Arrow | Board | Column | Code | Document | Video | Audio | Upload | Drawing | Sketch | Color | Image | Mermaid
+type NodeUnion = Note | Comment | Todo | Table | Url | Activity | Arrow | Board | Column | Code | Document | Video | Audio | Upload | Drawing | Sketch | Color | Image | Mermaid | Reference
 
 export { NodeType, ColumnType, EdgeType }
 export type {
@@ -276,7 +281,8 @@ export type {
 	Video,
 	Audio,
 	Tier,
-	Mermaid
+	Mermaid,
+	Reference
 }
 
 /*

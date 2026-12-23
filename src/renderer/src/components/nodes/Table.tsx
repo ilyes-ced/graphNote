@@ -1,12 +1,14 @@
-import { For, Match, Show, Switch, createMemo, createSignal, onCleanup } from "solid-js"
-import { ColumnType, Row, Table } from "../../types"
+import { For, Match, Show, Switch, createEffect, createMemo, createSignal, onCleanup } from "solid-js"
+import { ColumnSchema, ColumnType, Row, Table } from "../../types"
 import EditableTitle from "./EditableTitle"
 import TableRow from "./table/TableRow"
 import Editor from "./Editor"
 import { TbOutlineArrowsSort } from 'solid-icons/tb'
 import { AiOutlineLeft, AiOutlineDoubleLeft, AiOutlineRight, AiOutlineDoubleRight } from 'solid-icons/ai'
 import { Checkbox } from "./Todo"
-import { deselectAllRows, selectAllRows, sortColumn } from "../../shared/update/table"
+import { changeColumnType, createColumn, createRow, deleteColumn, deselectAllRows, renameColumn, selectAllRows, sortColumn } from "../../shared/update/table"
+import { Portal } from "solid-js/web"
+import { RiSystemDeleteBin6Line } from "solid-icons/ri"
 
 type NewType = Table & {
 	is_child?: boolean
@@ -14,11 +16,7 @@ type NewType = Table & {
 
 type TableProps = NewType
 
-export type Column = {
-	key: string
-	title: string
-	typeDef: string
-}
+
 
 export default function TableComponent(node: TableProps) {
 	// null = auto-sized by content; array = user has resized, widths are frozen
@@ -103,7 +101,7 @@ export default function TableComponent(node: TableProps) {
 						<td colSpan={node.cols.length + 2} class="">
 							<button
 								class="w-full px-2 py-1 outline-none hover:bg-accent transition-colors text-center cursor-pointer"
-								onClick={() => { }}
+								onClick={() => createRow(node.id)}
 							>
 								+ add a row
 							</button>
@@ -166,7 +164,7 @@ export default function TableComponent(node: TableProps) {
 
 const TableHead = (props: {
 	nodeId: string,
-	cols: Column[]
+	cols: ColumnSchema[]
 	rows: Row[]
 	startResize: (e: MouseEvent, index: number) => void
 	resetWidths: () => void
@@ -185,8 +183,103 @@ const TableHead = (props: {
 		// push `command` onto your undo history here, or maybe not 
 	}
 
+
+
+	const [open, setOpen] = createSignal(false)
+	const [mousePos, setMousePos] = createSignal({ x: 0, y: 0 })
+	let modalRef: HTMLDivElement | undefined
+	let activeColKey: string
+	let activeColTitle: String
+	let activeColType: ColumnType
+
+	createEffect(() => {
+		if (!open()) return
+
+		const onPointerDown = (e: PointerEvent) => {
+			// ignore clicks inside the modal
+			if (modalRef && !modalRef.contains(e.target as Node)) {
+				setOpen(false)
+			}
+		}
+		const onKeyDown = (e: KeyboardEvent) => {
+			if (e.key === "Escape") setOpen(false)
+		}
+
+		document.addEventListener("pointerdown", onPointerDown)
+		document.addEventListener("keydown", onKeyDown)
+
+		onCleanup(() => {
+			document.removeEventListener("pointerdown", onPointerDown)
+			document.removeEventListener("keydown", onKeyDown)
+		})
+	})
+
+
+	const ColTypeModal = () => {
+		const types: { title: string, func: Function }[] = [
+			{ title: "String", func: () => { setOpen(false); changeColumnType(props.nodeId, activeColKey, ColumnType.String) } },
+			{ title: "Number", func: () => { setOpen(false); changeColumnType(props.nodeId, activeColKey, ColumnType.Number) } },
+			{ title: "Boolean", func: () => { setOpen(false); changeColumnType(props.nodeId, activeColKey, ColumnType.Boolean) } },
+			{ title: "Date", func: () => { setOpen(false); changeColumnType(props.nodeId, activeColKey, ColumnType.Date) } },
+			{ title: "Badge", func: () => { setOpen(false); changeColumnType(props.nodeId, activeColKey, ColumnType.Badge) } },
+		]
+		return (
+			<Portal>
+				<div
+					ref={modalRef}
+					class="table_badge_modal fixed z-50 border-2 border-border bg-background p-2 [box-shadow:5px_5px_var(--color-primary)] w-30"
+					style={{
+						top: `${mousePos().y}px`,
+						left: `${mousePos().x}px`,
+					}}
+				>
+
+					<div class="text-lg font-extrabold">Title:</div>
+					<input value={activeColTitle} type="text" placeholder="Filter" class="px-2 w-0 min-w-full box-border outline-none border-b-2 border-primary" onKeyDown={(e) => {
+						if (e.key === "Enter") {
+							//TODO rename col 
+							renameColumn(props.nodeId, activeColKey, e.currentTarget.value)
+							setOpen(false)
+						}
+					}} />
+
+					<div class="text-lg font-extrabold">Type:</div>
+					<div class="flex flex-wrap">
+						<For each={types}>
+							{(type) => (
+								<button
+									class="w-full p-2 text-left hover:bg-card flex flex-wrap gap-3 cursor-pointer"
+									onclick={() => type.func()}
+								>
+									{type.title}
+								</button>
+							)}
+						</For>
+
+
+						<button
+							class="w-full p-2 text-left hover:bg-card flex flex-wrap gap-3 cursor-pointer justify-center items-center"
+							onclick={() => {
+								deleteColumn(props.nodeId, activeColKey)
+								setOpen(false)
+							}}
+						>
+							<RiSystemDeleteBin6Line class="text-red-400" />
+						</button>
+					</div>
+
+				</div>
+			</Portal>
+		)
+	}
+
 	return (
 		<tr class="">
+			<Show when={open()}>
+				<ColTypeModal />
+			</Show>
+
+
 			<th class="relative whitespace-nowrap border-2 border-card bg-background text-left px-2 py-1">
 				<Checkbox checked={allChecked()} onToggle={toggleAll} />
 			</th>
@@ -198,8 +291,12 @@ const TableHead = (props: {
 							<div class="flex items-stretch justify-between">
 								<div
 									class="px-2 hover:bg-card cursor-pointer"
-									onClick={() => {
-										//TODO: here we can change the type of the column 
+									onClick={(e: MouseEvent) => {
+										activeColKey = col.key
+										activeColTitle = col.title
+										activeColType = col.typeDef
+										setMousePos({ x: e.clientX, y: e.clientY })
+										setOpen(true)
 									}}
 								>{col.title}</div>
 								<button
@@ -272,10 +369,11 @@ const TableHead = (props: {
 				<button
 					class="w-full px-2 py-1 outline-none hover:bg-card transition-colors text-center cursor-pointer"
 					onClick={() => {
-						//TODO: add row
+						//TODO: later show a modal with the col title and type
+						createColumn(props.nodeId, "test", ColumnType.String)
 					}}
 				>
-					+ Row
+					+ Col
 				</button>
 			</th>
 		</tr >

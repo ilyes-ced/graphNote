@@ -17,6 +17,7 @@ import NodeWrapper from "./NodeWrapper"
 import TierList from "../nodes/TierList"
 import Mermaid from "../nodes/Mermaid"
 import mermaid from "mermaid"
+import Reference from "../nodes/Reference"
 
 export default () => {
 	onMount(() => {
@@ -99,6 +100,9 @@ export default () => {
 									</Match>
 									<Match when={node.type === NodeType.Mermaid}>
 										<Mermaid {...node} />
+									</Match>
+									<Match when={node.type === NodeType.Reference}>
+										<Reference {...node} />
 									</Match>
 								</Switch>
 							</NodeWrapper>

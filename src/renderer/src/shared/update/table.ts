@@ -323,6 +323,11 @@ export const deleteColumn = (nodeId: string, key: string): Command => {
  * (""/null/false/null/[]). Undo brings back the old type AND old values.
  */
 export const changeColumnType = (nodeId: string, key: string, newType: ColumnType): Command => {
+    console.log("PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP")
+    console.log("PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP")
+    console.log("PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP")
+    console.log("PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP")
+    console.log(nodeId, key, newType)
     const boardId = getActiveBoardId()
     const table = getTable(boardId, nodeId)
     const col = table?.cols.find((c) => c.key === key)
@@ -335,4 +340,34 @@ export const changeColumnType = (nodeId: string, key: string, newType: ColumnTyp
     }
 
     return commit(boardId, nodeId, before, after)
+}
+
+
+
+/**
+ * Rename a column. Only the display title changes: the key stays the same,
+ * because rows are stored under that key and changing it would orphan the data.
+ * Empty / whitespace-only titles are rejected (no-op).
+ */
+export const renameColumn = (nodeId: string, key: string, newTitle: string): Command => {
+    const boardId = getActiveBoardId()
+    const table = getTable(boardId, nodeId)
+    const colIndex = table?.cols.findIndex((c) => c.key === key) ?? -1
+    const title = newTitle.trim()
+
+    if (!table || colIndex === -1 || !title) return NOOP
+
+    const oldTitle = table.cols[colIndex].title
+    if (title === oldTitle) return NOOP
+
+    const set = (value: string) => {
+        ; (setStore as any)("nodes", boardId, (n: any) => n.id === nodeId, "cols", colIndex, "title", value)
+        saveChanges()
+    }
+    set(title)
+
+    return {
+        undo: () => set(oldTitle),
+        redo: () => set(title),
+    }
 }
