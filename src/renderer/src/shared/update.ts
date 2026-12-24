@@ -648,12 +648,13 @@ const generateNewNode = (type: NodeType, x: number, y: number): NodeUnion => {
 						skills: ["solid", "node", "react"],
 					},
 				],
+				width: undefined,
 				showDescription: false,
 				description: '{"type":"doc","content":[{"type":"paragraph","attrs":{"textAlign":null}}]}',
 				showTitle: false,
 				title: "",
 				filter: false,
-				rowPerPage: 15,
+				rowsPerPage: 10,
 				activePage: 1
 			} satisfies Table
 

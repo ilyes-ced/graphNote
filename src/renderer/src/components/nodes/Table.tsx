@@ -6,7 +6,7 @@ import Editor from "./Editor"
 import { TbOutlineArrowsSort } from 'solid-icons/tb'
 import { AiOutlineLeft, AiOutlineDoubleLeft, AiOutlineRight, AiOutlineDoubleRight } from 'solid-icons/ai'
 import { Checkbox } from "./Todo"
-import { changeColumnType, createColumn, createRow, deleteColumn, deselectAllRows, renameColumn, selectAllRows, sortColumn } from "../../shared/update/table"
+import { changeColumnType, createColumn, createRow, deleteColumn, deselectAllRows, getPageCount, renameColumn, selectAllRows, setActivePage, setRowsPerPage, sortColumn } from "../../shared/update/table"
 import { Portal } from "solid-js/web"
 import { RiSystemDeleteBin6Line } from "solid-icons/ri"
 
@@ -21,7 +21,8 @@ type TableProps = NewType
 export default function TableComponent(node: TableProps) {
 	// null = auto-sized by content; array = user has resized, widths are frozen
 	const [widths, setWidths] = createSignal<number[] | null>(null)
-
+	const [value, setValue] = createSignal(node.rowsPerPage); // numeric default
+	const options = [5, 10, 15, 20, 25, 50];
 	// per-column minimum widths, captured when the first drag starts
 	let minWidths: number[] = []
 
@@ -71,6 +72,9 @@ export default function TableComponent(node: TableProps) {
 	const resetWidths = () => setWidths(null)
 
 	onCleanup(stopResize)
+	const pageBtn =
+		"px-4 py-2 outline-none bg-background hover:bg-accent transition-colors text-center cursor-pointer " +
+		"disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-background"
 
 	return (
 		<div class="overflow-x-auto">
@@ -97,11 +101,14 @@ export default function TableComponent(node: TableProps) {
 					<TableHead nodeId={node.id} cols={node.cols} rows={node.rows} startResize={startResize} resetWidths={resetWidths} filter={node.filter} />
 				</thead>
 				<tbody>
-					<TableBody nodeId={node.id} rows={node.rows} cols={node.cols} /><tr class="border-2 border-card bg-background">
+					<TableBody nodeId={node.id} rows={node.rows} cols={node.cols} rowsPerPage={node.rowsPerPage} activePage={node.activePage} /><tr class="border-2 border-card bg-background">
 						<td colSpan={node.cols.length + 2} class="">
 							<button
 								class="w-full px-2 py-1 outline-none hover:bg-accent transition-colors text-center cursor-pointer"
-								onClick={() => createRow(node.id)}
+								onClick={() => {
+									createRow(node.id)
+									setActivePage(node.id, getPageCount(node))
+								}}
 							>
 								+ add a row
 							</button>
@@ -113,27 +120,36 @@ export default function TableComponent(node: TableProps) {
 			<div class="w-full border-2 border-t-0 border-card transition-colors text-center cursor-pointer flex justify-between">
 				<div class="flex items-center space-x-1">
 					<button
-						class="px-4 py-2 outline-none bg-background hover:bg-accent transition-colors text-center cursor-pointer"
-						onClick={() => { }}
-					>
-						<AiOutlineLeft />
-					</button>
-					<button
-						class="px-4 py-2 outline-none bg-background hover:bg-accent transition-colors text-center cursor-pointer"
-						onClick={() => { }}
+						class={pageBtn}
+						disabled={node.activePage <= 1}
+						onClick={() => setActivePage(node.id, 1)}
 					>
 						<AiOutlineDoubleLeft />
 					</button>
-					<div class="px-4 h-full flex items-center">page X of Y</div>
 					<button
-						class="px-4 py-2 outline-none bg-background hover:bg-accent transition-colors text-center cursor-pointer"
-						onClick={() => { }}
+						class={pageBtn}
+						disabled={node.activePage <= 1}
+						onClick={() => setActivePage(node.id, node.activePage - 1)}
+					>
+						<AiOutlineLeft />
+					</button>
+
+					<div class="px-4 h-full flex items-center">
+						page {node.activePage} of {getPageCount(node)}
+					</div>
+
+					<button
+						class={pageBtn}
+						disabled={node.activePage >= getPageCount(node)}
+						onClick={() => setActivePage(node.id, node.activePage + 1)}
 					>
 						<AiOutlineRight />
 					</button>
+
 					<button
-						class="px-4 py-2 outline-none bg-background hover:bg-accent transition-colors text-center cursor-pointer"
-						onClick={() => { }}
+						class={pageBtn}
+						disabled={node.activePage >= getPageCount(node)}
+						onClick={() => setActivePage(node.id, getPageCount(node))}
 					>
 						<AiOutlineDoubleRight />
 					</button>
@@ -141,14 +157,34 @@ export default function TableComponent(node: TableProps) {
 
 
 				<div class="flex items-center space-x-4">
-					<span class="h-full flex items-center">go to page:</span>
-					<input type="number" value={1} class="outline-none bg-background h-full px-4 w-20" />
-					<select name="" id="" class="bg-background h-full">
-						<option>test33</option>
-						<option>test22</option>
-						<option>test11</option>
-						<option>test00</option>
+					<span class="h-full flex items-center">Number of Rows:</span>
+					<select class="bg-background h-full px-2" onChange={(e) => {
+						setValue(Number(e.currentTarget.value))
+						setRowsPerPage(node.id, Number(e.currentTarget.value))
+					}}>
+						<For each={options}>
+							{(n) => (
+								<option value={n} selected={n === value()}>
+									{n}
+								</option>
+							)}
+						</For>
 					</select>
+					{/*
+						<span class="h-full flex items-center">Page:</span>
+						<select class="bg-background h-full px-2" onChange={(e) => {
+							setValue(Number(e.currentTarget.value))
+							setActivePage(node.id, Number(e.currentTarget.value))
+						}}>
+							<For each={Array.from({ length: Math.ceil(node.rows.length / node.rowsPerPage) }, (_, i) => i + 1)}>
+								{(n) => (
+									<option value={n} >
+										{n}
+									</option>
+								)}
+							</For>
+						</select>
+					*/}
 				</div>
 			</div>
 
@@ -380,6 +416,20 @@ const TableHead = (props: {
 	)
 }
 
-const TableBody = (props: { nodeId: string, rows: Row[]; cols: Column[] }) => {
-	return <For each={props.rows}>{(row, index) => <TableRow nodeId={props.nodeId} index={index()} row={row} cols={props.cols} />}</For>
+const TableBody = (props: { nodeId: string, rows: Row[]; cols: ColumnSchema[], rowsPerPage: number, activePage: number }) => {
+	const start = () => (props.activePage - 1) * props.rowsPerPage;
+	const visibleRows = () => props.rows.slice(start(), start() + props.rowsPerPage);
+
+	return (
+		<For each={visibleRows()}>
+			{(row, index) => (
+				<TableRow
+					nodeId={props.nodeId}
+					index={start() + index()}
+					row={row}
+					cols={props.cols}
+				/>
+			)}
+		</For>
+	);
 }

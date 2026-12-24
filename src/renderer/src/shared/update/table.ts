@@ -371,3 +371,49 @@ export const renameColumn = (nodeId: string, key: string, newTitle: string): Com
         redo: () => set(title),
     }
 }
+
+
+
+// ───────────────────────────── pagination ─────────────────────────────
+// Pagination is view state, so these are plain functions with no undo/redo:
+// otherwise Ctrl+Z would flip pages instead of undoing edits.
+
+/** total number of pages (always at least 1, even for an empty table) */
+export const getPageCount = (table: Pick<Table, "rows" | "rowsPerPage">) =>
+    Math.max(1, Math.ceil(table.rows.length / table.rowsPerPage))
+
+/** go to a page; out-of-range values are clamped to [1, pageCount] */
+export const setActivePage = (nodeId: string, page: number) => {
+    const boardId = getActiveBoardId()
+    const table = getTable(boardId, nodeId)
+    if (!table || !Number.isFinite(page)) return
+
+    const next = Math.min(Math.max(Math.trunc(page), 1), getPageCount(table))
+    if (next === table.activePage) return
+
+    patchTable(boardId, nodeId, { activePage: next })
+    saveChanges()
+}
+
+/**
+ * Change how many rows are shown per page.
+ * The page is recalculated so the first row currently on screen stays
+ * visible, instead of jumping to an unrelated page.
+ */
+export const setRowsPerPage = (nodeId: string, rowsPerPage: number) => {
+    const boardId = getActiveBoardId()
+    const table = getTable(boardId, nodeId)
+    if (!table || !Number.isFinite(rowsPerPage)) return
+
+    const size = Math.max(1, Math.trunc(rowsPerPage))
+    if (size === table.rowsPerPage) return
+
+    const firstVisibleRow = (table.activePage - 1) * table.rowsPerPage
+    const nextPage = Math.min(
+        Math.floor(firstVisibleRow / size) + 1,
+        getPageCount({ rows: table.rows, rowsPerPage: size })
+    )
+
+    patchTable(boardId, nodeId, { rowsPerPage: size, activePage: nextPage })
+    saveChanges()
+}

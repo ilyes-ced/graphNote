@@ -170,21 +170,22 @@
 - [ ] board node: icon takes column text color when nested
 - [ ] better youtube vid download status
 - [ ] add editing doc,vid,audio file names
-- [ ] Table:
-  - [ ] implement the update functions
-    - [ ] add rows 
-    - [ ] add cols
-    - [ ] cell edits
-    - [ ] delete rows
-    - [ ] sorting
-    - [ ] delete cols
-    - [ ] change col type
-  - [ ] reorder cols
-  - [ ] reorder rows
-  - [ ] pagination
+- [z] Table:
+  - [x] implement the update functions
+    - [x] add rows 
+    - [x] add cols
+    - [x] cell edits
+    - [x] delete rows
+    - [x] sorting
+    - [x] delete cols
+    - [x] change col type
+  - [x] reorder cols
+  - [x] reorder rows
+  - [x] pagination
 - [ ] drag end sometimes creates a new note node
 - [ ] pasting still create a node 
 - [ ] pasting to mermaidJs creates a new node
+- [ ] table node: arrow keys should move between nodes when focused on one of them
 
 
 

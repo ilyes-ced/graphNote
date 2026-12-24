@@ -135,7 +135,7 @@ interface Table extends Node, ChildNode {
 	showTitle: boolean
 	title?: string
 	filter: boolean
-	rowPerPage: number
+	rowsPerPage: number
 	activePage: number
 }
 ////////////////////////////////////////////////
