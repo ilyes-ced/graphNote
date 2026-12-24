@@ -190,16 +190,19 @@ interface Drawing extends Node, ChildNode { }
 interface Sketch extends Node, ChildNode { }
 interface Document extends Node, ChildNode {
 	path: string
+	title?: string
 	showDescription: boolean
 	description?: string
 }
 interface Video extends Node, ChildNode {
 	path: string
+	title?: string
 	showDescription: boolean
 	description?: string
 }
 interface Audio extends Node, ChildNode {
 	path: string
+	title?: string
 	showDescription: boolean
 	description?: string
 }

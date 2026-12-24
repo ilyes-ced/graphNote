@@ -4,6 +4,7 @@ import { Video } from "../../types"
 import { Show, createSignal, onMount } from "solid-js"
 import Svg from "./Svg"
 import Editor from "./Editor"
+import EditableTitle from "./EditableTitle"
 
 
 type VideoProps = Video & {
@@ -40,7 +41,7 @@ export default (node: VideoProps) => {
                 </div>
                 <div class="flex flex-col flex-1 min-w-0">
                     <div class="text-lg font-extrabold truncate hover:whitespace-normal hover:overflow-visible hover:text-clip hover:wrap-anywhere">
-                        {node.path.split(/[\\/]/).pop()}
+                        <EditableTitle nodeId={node.id} title={node.title ?? node.path.split(/[\\/]/).pop() ?? ""} />
                     </div>
                     <div class="flex flex-row space-x-2">
                         <div class="down_vid underline cursor-pointer hover:text-primary transition-colors duration-200">Download</div>

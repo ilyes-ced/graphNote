@@ -2,8 +2,9 @@ import { Show, onMount } from "solid-js"
 import { Document } from "../../types"
 import Svg from "./Svg"
 import * as pdfjsLib from "pdfjs-dist"
-import { setStore, store } from "../../shared/store"
+import { store } from "../../shared/store"
 import Editor from "./Editor"
+import EditableTitle from "./EditableTitle"
 
 type DocumentProps = Document & {
 	is_child?: boolean
@@ -58,7 +59,7 @@ export default (node: DocumentProps) => {
 				</div>
 				<div class="flex flex-col flex-1 min-w-0">
 					<div class="text-lg font-extrabold wrap-break-word">
-						{node.path.split(/[\\/]/).pop()}
+						<EditableTitle nodeId={node.id} title={node.title ?? node.path.split(/[\\/]/).pop() ?? ""} />
 					</div>
 					<div class="flex flex-row space-x-2">
 						<div class="down_pdf underline cursor-pointer hover:text-primary transition-colors duration-200">Download</div>

@@ -4,7 +4,8 @@ import { Audio } from "../../types"
 import Svg from "./Svg"
 import WaveSurfer from "wavesurfer.js"
 import { Portal } from "solid-js/web"
-import { BackgroundColor } from "@tiptap/extension-text-style"
+import EditableTitle from "./EditableTitle"
+import Editor from "./Editor"
 
 const fmt = (s: number) =>
     isFinite(s) ? `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}` : "0:00"
@@ -75,7 +76,7 @@ export default (node: AudioProps) => {
         <div>
             <div
                 id="audioPlayer"
-                class="flex items-center gap-2 p-2 border"
+                class="flex items-center gap-2 p-2"
                 onPointerDown={(e) => e.stopPropagation()}
             >
                 <button class="cursor-pointer" onClick={() => ws?.playPause()}>
@@ -130,7 +131,9 @@ export default (node: AudioProps) => {
                     <Svg width={40} height={40} classes="" icon_name={"audio"} />
                 </div>
                 <div class="flex flex-col flex-1 min-w-0">
-                    <div class="text-lg font-extrabold truncate hover:whitespace-normal hover:overflow-visible hover:text-clip hover:wrap-anywhere">{fileName()}</div>
+                    <div class="text-lg font-extrabold truncate hover:whitespace-normal hover:overflow-visible hover:text-clip hover:wrap-anywhere">
+                        <EditableTitle nodeId={node.id} title={node.title ?? node.path.split(/[\\/]/).pop() ?? ""} />
+                    </div>
                     <div class="flex flex-row space-x-2">
                         <div class="down_audio underline cursor-pointer hover:text-primary transition-colors duration-200">
                             Download
@@ -147,7 +150,7 @@ export default (node: AudioProps) => {
             </div>
 
             <Show when={node.showDescription}>
-                {/* <Editor id={node.id} desc={node.description ?? ""} /> */}
+                <Editor id={node.id} desc={node.description ?? ""} />
             </Show>
         </div>
     )

@@ -169,7 +169,7 @@
 - [ ] Column Node: when draging multiple nodes, only one is nested in the col (same applies to boards probably)
 - [ ] board node: icon takes column text color when nested
 - [ ] better youtube vid download status
-- [ ] add editing doc,vid,audio file names
+- [x] add editing doc,vid,audio file names
 - [z] Table:
   - [x] implement the update functions
     - [x] add rows 
