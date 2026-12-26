@@ -12,9 +12,7 @@ type VideoProps = Video & {
 }
 
 export default (node: VideoProps) => {
-    let videoRef!: any
     const [localVid, setLocalVid] = createSignal<string | null>(null)
-
     onMount(async () => {
         const videoFile = await window.api.getLocalVideo(node.path.split(/[\\/]/).pop())
         setLocalVid(videoFile)
@@ -30,7 +28,7 @@ export default (node: VideoProps) => {
                     }}
                 >
                     <video-skin>
-                        <video src={localVid() ?? ""} ref={videoRef} id="videoPlayer"></video>
+                        <video src={localVid() ?? ""} id="videoPlayer"></video>
                     </video-skin>
                 </video-player>
             </div>

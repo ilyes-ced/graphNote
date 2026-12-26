@@ -168,7 +168,7 @@ export default (node: nodeProps) => {
 					<ResizeHandle startResizeFunction={startResize} />
 				</Show>
 
-				<Show when={!node.isChildNode && node.node.type !== NodeType.Column}>
+				<Show when={node.node.type !== NodeType.Column && node.node.type !== NodeType.Color}>
 					<FullscreenHandle startNodeViewer={nodeViewer} />
 				</Show>
 			</div>

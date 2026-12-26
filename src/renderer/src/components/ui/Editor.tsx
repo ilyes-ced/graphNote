@@ -6,7 +6,7 @@ import { TextStyle } from "@tiptap/extension-text-style"
 import TextAlign from "@tiptap/extension-text-align"
 import { setNodeUrl } from "../../shared/url"
 
-import { changeToUrlNode, updateNote, updateZIndex } from "../../shared/update"
+import { changeToUrlNode, updateNodeDesc, updateNote, updateZIndex } from "../../shared/update"
 import { For, untrack } from "solid-js"
 import { debounce } from "../../shared/utils"
 import { createEditorTransaction } from "solid-tiptap"
@@ -149,7 +149,8 @@ export const Editor = (
     node: any,
     editorRef: () => HTMLDivElement,   // accessor, not the element
     editable: Accessor<boolean>,       // accessor, not editable()
-    ed?: Setter<boolean>
+    ed?: Setter<boolean>,
+    desc?: boolean
 ) => {
     const editor = createTiptapEditor(() => ({
         element: editorRef(),          // call it here
@@ -170,6 +171,11 @@ export const Editor = (
         },
         onUpdate({ editor }) {
             const text = editor.getText().trim()
+
+            //if (desc) {
+            //    updateNodeDesc(node.id, JSON.stringify(editor.getJSON()))
+            //}
+            //else {
             const urlRegex = /^(https?:\/\/[^\s]+)$/
             if (urlRegex.test(text)) {
                 changeToUrlNode(node.id, text)
@@ -177,6 +183,8 @@ export const Editor = (
             } else {
                 updateText(JSON.stringify(editor.getJSON()), node.id)
             }
+            //}
+
         },
         extensions: [
             StarterKit.configure({

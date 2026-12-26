@@ -42,7 +42,7 @@ export default (node: NoteProps) => {
 					editor()?.commands.focus("end")
 				}}
 				ref={editorRef}
-			></div>
+			/>
 		</div>
 	)
 }
