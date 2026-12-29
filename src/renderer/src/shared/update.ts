@@ -900,6 +900,20 @@ const newImageNode = (img: string, x: number, y: number) => {
 }
 
 
+import type { JSONContent } from "@tiptap/core";
+export function textToTiptap(text: string): JSONContent {
+	const lines = text.replace(/^\uFEFF/, "").split(/\r\n|\r|\n/);
+
+	return {
+		type: "doc",
+		content: lines.map(line =>
+			line
+				? { type: "paragraph", content: [{ type: "text", text: line }] }
+				: { type: "paragraph" } // Tiptap rejects empty text nodes
+		),
+	};
+}
+
 const newNoteNode = (text: string, x: number, y: number) => {
 	const activeBoardId = getActiveBoardId()
 
@@ -917,7 +931,7 @@ const newNoteNode = (text: string, x: number, y: number) => {
 		x: snappedX,
 		y: snappedY,
 		index: 0,
-		text: `{"type":"doc","content":[{"type":"paragraph","attrs":{"textAlign":null},"content":[{"type":"text","text":"${text}"}]}]}`,
+		text: JSON.stringify(textToTiptap(text)),
 	}
 
 	setStore("nodes", activeBoardId, (nodes = []) => [...nodes, noteNode])

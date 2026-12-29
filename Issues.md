@@ -1,5 +1,4 @@
 # Polishing
-
 - [x] stop the selection on Notes when dragging items (no longer an issue in electron)
 - [x] fix: when scalled down and moving an item outside canvas, when it extends it also moves idk why
 - [x] paste nodes: pasted the current state of the nodes not the state at the time of the copy
@@ -10,15 +9,13 @@
 - [ ] file svgs remove rounded corners
 
 # optimization
-
 - [x] cache url scrapping (backend)
 - [x] stop writing to file when moving nodes
 - [x] test animejs and neodrag again their animations were smoother (the issue was tauri not which DnD library was used, in electron all DnD libraries are the same smoothness, even my custom implementation)
 - [ ] remove all unneeded imports and functions and comments
-- [ ] refactor the backend code to be more readable and coherent
+- [x] refactor the backend code to be more readable and coherent
 
 # bugs
-
 - [x] make Todo widget more usable
     - [x] reorder items
     - [x] enter to create new item
@@ -186,9 +183,6 @@
 - [ ] pasting still create a node 
 - [ ] pasting to mermaidJs creates a new node
 - [ ] table node: arrow keys should move between nodes when focused on one of them
-
-
-
 
 # extra features
 - [ ] pin a certain node to one of the 4 corners

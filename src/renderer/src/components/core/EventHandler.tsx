@@ -47,6 +47,7 @@ function imgNameGen(type: string): string {
 
 function isTextLikeElementFocused(): boolean {
 	let el = document.activeElement as Element | null
+	console.log(el)
 	if (!el) return false
 	while (el) {
 		if (el instanceof HTMLInputElement) return !el.readOnly && !el.disabled

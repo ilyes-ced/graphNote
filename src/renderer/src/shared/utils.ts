@@ -2,7 +2,7 @@ import { setStore, store } from "./store"
 import { saveEdgesJSON, saveNodesJSON } from "./save"
 import { NodeType, Payload } from "../types"
 import saveFile from "./saveFile"
-import { findNodeById, getActiveBoardId, newFileNode, newImageNode, tierListAddImg } from "./update"
+import { findNodeById, getActiveBoardId, newFileNode, newImageNode, newNoteNode, tierListAddImg } from "./update"
 
 const addSelected = (e: MouseEvent, nodeId: string) => {
 	// if click is on child dont do it
@@ -91,43 +91,49 @@ const recieveDragNDropFile = (payload: Payload) => {
 		console.log(fileType)
 		console.log("|||||||||||||||||||||||")
 		console.log("|||||||||||||||||||||||")
-		const result = await saveFile({
-			name: fileData.name,
-			data: fileData.data,
-			type: fileType
-		})
 
-		if (result.success) {
-			console.log("file type:", fileType)
-
+		if (fileType === "text") {
+			console.log(fileData.data)
 			const pos = payload.position
-			switch (fileType) {
-				//todo: add the item to the nodes store depending on the fileType
-				case "image":
-					newImageNode(result.path, pos.x + index * 30, pos.y + index * 30)
-					break
-				case "video":
-					newFileNode(result.path, pos.x + index * 30, pos.y + index * 30, NodeType.Video)
-					break
-				case "music":
-					newFileNode(result.path, pos.x + index * 30, pos.y + index * 30, NodeType.Audio)
-					break
-				case "document":
-					newFileNode(result.path, pos.x + index * 30, pos.y + index * 30, NodeType.Document)
-					break
-				case "code":
-					break
-				case "text":
-					break
-
-				//todo: when the file is unhancled it should be deleted
-				default:
-					console.warn(`file type ${fileExt} is unknown and cannot be handled`)
-					break
-			}
+			newNoteNode(new TextDecoder().decode(fileData.data), pos.x + index * 30, pos.y + index * 30)
 		} else {
-			console.error("failed to save file:", result.path)
-			//send error message notification
+			const result = await saveFile({
+				name: fileData.name,
+				data: fileData.data,
+				type: fileType
+			})
+			if (result.success) {
+				console.log("file type:", fileType)
+				const pos = payload.position
+				switch (fileType) {
+					//todo: add the item to the nodes store depending on the fileType
+					case "image":
+						newImageNode(result.path, pos.x + index * 30, pos.y + index * 30)
+						break
+					case "video":
+						newFileNode(result.path, pos.x + index * 30, pos.y + index * 30, NodeType.Video)
+						break
+					case "music":
+						newFileNode(result.path, pos.x + index * 30, pos.y + index * 30, NodeType.Audio)
+						break
+					case "document":
+						newFileNode(result.path, pos.x + index * 30, pos.y + index * 30, NodeType.Document)
+						break
+					case "code":
+						break
+					case "text":
+						//not needed
+						break
+
+					//todo: when the file is unhancled it should be deleted
+					default:
+						console.warn(`file type ${fileExt} is unknown and cannot be handled`)
+						break
+				}
+			} else {
+				console.error("failed to save file:", result.path)
+				//send error message notification
+			}
 		}
 	})
 }
