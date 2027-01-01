@@ -102,6 +102,7 @@ interface GlobalStore {
 
 	nodeViewerNodeId: string
 
+	textFocused: boolean
 }
 
 const [store, setStore] = createStore<GlobalStore>({
@@ -165,6 +166,8 @@ const [store, setStore] = createStore<GlobalStore>({
 	},
 
 	nodeViewerNodeId: "",
+
+	textFocused: false
 })
 
 export { store, setStore }

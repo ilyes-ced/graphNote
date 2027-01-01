@@ -15,6 +15,8 @@ import Document from "../nodes/Document"
 import EditableTitle from "./EditableTitle"
 import Mermaid from "./Mermaid"
 import Reference from "./Reference"
+import Video from "./Video"
+import Audio from "./Audio"
 
 export default (node: Column) => {
 	return (
@@ -67,10 +69,16 @@ export default (node: Column) => {
 											<Match when={child_node.type === NodeType.Document}>
 												<Document {...child_node} />
 											</Match>
-											<Match when={node.type === NodeType.Mermaid}>
+											<Match when={child_node.type === NodeType.Video}>
+												<Video {...node} />
+											</Match>
+											<Match when={child_node.type === NodeType.Audio}>
+												<Audio {...node} />
+											</Match>
+											<Match when={child_node.type === NodeType.Mermaid}>
 												<Mermaid {...node} />
 											</Match>
-											<Match when={node.type === NodeType.Reference}>
+											<Match when={child_node.type === NodeType.Reference}>
 												<Reference {...node} />
 											</Match>
 										</Switch>

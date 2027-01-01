@@ -66,7 +66,11 @@ monaco.editor.defineTheme("app-dark", {
 
 
 import { registerMermaid } from '@mermaid-js/language-service-monaco';
-function CodeEditor(props: { value: string; onChange: (v: string) => void }) {
+import { setStore } from "../../shared/store";
+function CodeEditor(props: {
+    value: string
+    onChange: (v: string) => void
+}) {
     let parent!: HTMLDivElement
     let editor: monaco.editor.IStandaloneCodeEditor | undefined
     const [height, setHeight] = createSignal(200)
@@ -91,6 +95,9 @@ function CodeEditor(props: { value: string; onChange: (v: string) => void }) {
         })
 
         editor.onDidChangeModelContent(() => props.onChange(editor!.getValue()))
+
+        editor.onDidFocusEditorWidget(() => setStore("textFocused", true))
+        editor.onDidBlurEditorWidget(() => setStore("textFocused", false))
 
         // auto-grow with content (Monaco needs an explicit container height)
         editor.onDidContentSizeChange((e) =>

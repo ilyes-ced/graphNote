@@ -1,12 +1,16 @@
-import { createSignal, untrack } from "solid-js"
+import { createEffect, createSignal, untrack } from "solid-js"
 import { setStore } from "../../shared/store"
 import { updateNodeTitle } from "../../shared/update"
 import { debounce } from "../../shared/utils"
 
 export default (props: { nodeId: string; title: string }) => {
 	const [editable, setEditable] = createSignal<boolean>(false)
-
 	let editableDiv!: HTMLDivElement
+
+	createEffect(() => {
+		const title = props.title ?? ""
+		if (editableDiv.textContent !== title) editableDiv.textContent = title
+	})
 
 	const placeCaretAtEnd = (el: HTMLElement) => {
 		const range = document.createRange()

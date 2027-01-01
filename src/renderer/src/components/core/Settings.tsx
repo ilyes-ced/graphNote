@@ -9,52 +9,53 @@ onMount(() => {
 
 /*
 possible settigns:  
-    font type
-    text size
+	font type
+	text size
 
-    change encryption password
-    allow or disallow nodes.json backups
+	change encryption password
+	allow or disallow nodes.json backups
 */
 const ToggleSettings: {
 	name: string
 	description: string
 	storeFieldName: "youtubeVidCache" | "cacheUrlData" | "showNavigation"
 }[] = [
-	{
-		name: "Enable caching Youtube videos",
-		description: "Save youtube videos locally to avoid waiting for loading, or to use offline.(can take up alot of space)",
-		storeFieldName: "youtubeVidCache"
-	},
-	{
-		name: "Cache URL metadata",
-		description: "Store thumbnail and URL information locally to be seen offline and avoid long loading times.",
-		storeFieldName: "cacheUrlData"
-	},
-	{
-		name: "Show Navigation",
-		description: "Choose to show or not show the navigation of the canvas",
-		storeFieldName: "showNavigation"
-	}
-]
+		{
+			name: "Enable caching Youtube videos",
+			description: "Save youtube videos locally to avoid waiting for loading, or to use offline.(can take up alot of space)",
+			storeFieldName: "youtubeVidCache"
+		},
+		{
+			name: "Cache URL metadata",
+			description: "Store thumbnail and URL information locally to be seen offline and avoid long loading times.",
+			storeFieldName: "cacheUrlData"
+		},
+		{
+			name: "Show Navigation",
+			description: "Choose to show or not show the navigation of the canvas",
+			storeFieldName: "showNavigation"
+		}
+	]
+
 const radioSettings: {
 	name: string
 	description: string
 	values: string[]
 	storeFieldName: "gridStyle" | "pdfReaderType"
 }[] = [
-	{
-		name: "Board Grid Style",
-		description: "Choose between dots or grid style for the canvas background",
-		values: ["dots", "grid"],
-		storeFieldName: "gridStyle"
-	},
-	{
-		name: "PDF Reader Style",
-		description: "Displayed to the Side, as a modal, or using the OS default PDF reader",
-		values: ["side", "modal", "external"],
-		storeFieldName: "pdfReaderType"
-	}
-]
+		{
+			name: "Board Grid Style",
+			description: "Choose between dots or grid style for the canvas background",
+			values: ["dots", "grid"],
+			storeFieldName: "gridStyle"
+		},
+		{
+			name: "PDF Reader Style",
+			description: "Displayed to the Side, as a modal, or using the OS default PDF reader",
+			values: ["side", "modal", "external"],
+			storeFieldName: "pdfReaderType"
+		}
+	]
 
 const _FileSettings = [
 	{

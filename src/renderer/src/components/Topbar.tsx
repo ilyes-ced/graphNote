@@ -59,6 +59,11 @@ export default () => {
 										<div class="flex items-center space-x-2">
 											<div class="self-stretch aspect-square flex items-center justify-center">
 												<AiOutlineHome class="size-full" size={20} />
+												{/*
+												<div class="border p-2">
+													{store.textFocused ? "true" : "false"}
+												</div>
+													*/}
 											</div>
 											<div class="p-[5px]">{breadcrumb.title}</div>
 										</div>

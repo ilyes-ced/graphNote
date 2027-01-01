@@ -144,6 +144,7 @@ const updateText = debounce((newValue: string, nodeId: string) => {
 
 import { Accessor, createEffect } from "solid-js"
 import { NodeType } from "../../types"
+import { setStore } from "../../shared/store"
 
 export const Editor = (
     node: any,
@@ -156,18 +157,14 @@ export const Editor = (
         element: editorRef(),          // call it here
         editable: untrack(editable),
         onBlur() {
-            console.log("fwieufhowieuhfoiauewhfoliuwehfouiwaehfloiuh")
-
             if (ed) {
-                console.log("fwieufhowieuhfoiauewhfoliuwehfouiwaehfloiuh")
-                console.log("fwieufhowieuhfoiauewhfoliuwehfouiwaehfloiuh")
-                console.log("fwieufhowieuhfoiauewhfoliuwehfouiwaehfloiuh")
-                console.log("fwieufhowieuhfoiauewhfoliuwehfouiwaehfloiuh")
                 ed(false)
             }
+            setStore("textFocused", false)
         },
         onFocus() {
             updateZIndex(node.id)
+            setStore("textFocused", true)
         },
         onUpdate({ editor }) {
             const text = editor.getText().trim()
@@ -178,6 +175,7 @@ export const Editor = (
             //else {
             const urlRegex = /^(https?:\/\/[^\s]+)$/
             if (urlRegex.test(text)) {
+                setStore("textFocused", false)
                 changeToUrlNode(node.id, text)
                 // setNodeUrl(node.id, text)
             } else {

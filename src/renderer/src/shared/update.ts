@@ -1068,6 +1068,7 @@ const updateNodeTitle = (nodeId: string, newValue: string) => {
 		const index = nodeList.findIndex((n) => n.id === nodeId)
 		if (index !== -1) {
 			const oldTitle = nodeList[index].title
+			if (oldTitle === newValue) return
 
 			setStore("nodes", parentId, index, "title", newValue)
 			saveChanges()

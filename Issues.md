@@ -44,15 +44,14 @@
         - [x] addNode (when putting child in coolumn and doing undo, it goes out of parent but not back to canvas, also the opposite doesnt work)
         - [x] updateTask (does nothing)
         - [x] reorderTasks (does nothing)
-        - [ ] editable Title (on column and TODO), works on COlumn but not on TODO
+        - [x] editable Title (on column and TODO), works on COlumn but not on TODO
           - [x] redo works
-          - [ ] undo doesnt work
+          - [x] undo doesnt work
     - [ ] not done yet:
         - [x] newNode
         - [x] newImageNode
         - [ ] newDocumentNode
         - [ ] child nodes moves
-        - [ ] changing Note to Url
 - [x] make child nodes selectable
 - [x] Board node becomes invisible when dragged (started when moving to electron)
 - [x] Column node doesnt become invisible when dragging board node
@@ -143,8 +142,8 @@
   - [x] youtube playlist urls downloads all items
   - [x] when a vid is cached play it locally not from youtube
   - [x] fix the download notification
-- [ ] creating URL node from Note node create an unexpected image node with th html of the url as its content
-  - [ ] because when pasting url in the note node a URL node is created by the note node and by eventhandler handlign the pasted url
+- [x] creating URL node from Note node create an unexpected image node with th html of the url as its content
+  - [x] because when pasting url in the note node a URL node is created by the note node and by eventhandler handlign the pasted url
 - [ ] fullscreen node viewer doesnt update the text
 - [x] Url node description: 
   - [x] description doesnt appear when you transfrom from note node
@@ -180,8 +179,8 @@
   - [x] reorder rows
   - [x] pagination
 - [ ] drag end sometimes creates a new note node
-- [ ] pasting still create a node 
-- [ ] pasting to mermaidJs creates a new node
+- [x] pasting still create a node 
+- [x] pasting to mermaidJs creates a new node
 - [ ] table node: arrow keys should move between nodes when focused on one of them
 
 # extra features

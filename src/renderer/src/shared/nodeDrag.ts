@@ -98,8 +98,8 @@ export function useDraggable(node: NodeUnion, is_child: boolean = false, ignored
 		if (!is_child) {
 			console.log(x, y)
 			// todo: needs fixing
-			currentX = Math.max(0, x > 0 ? x : 0)
-			currentY = Math.max(0, y > 0 ? y : 0)
+			currentX = x >= 0 ? x : 0
+			currentY = y >= 0 ? y : 0
 
 			// fast DOM update
 			if (element) {
@@ -135,10 +135,8 @@ export function useDraggable(node: NodeUnion, is_child: boolean = false, ignored
 			const isInside = isOverlapping(e.clientX, e.clientY, target)
 			const sameType = target.classList.contains(node.type.toLowerCase())
 			if (isInside && !sameType) {
-				console.log("adding teh child_container_hover to ", target.id)
 				target.classList.add("child_container_hover")
 			} else {
-				console.info("removing the child_container_hover from", target.id)
 				target.classList.remove("child_container_hover")
 			}
 		})
@@ -200,8 +198,15 @@ export function useDraggable(node: NodeUnion, is_child: boolean = false, ignored
 				}
 			} else {
 				if (isInside) {
-					moveNode(node.id, target.id)
-					movedToOtherNode = true
+					if (store.selectedNodes.size > 1) {
+						store.selectedNodes.forEach((nodeId) => {
+							moveNode(nodeId, target.id)
+							movedToOtherNode = true
+						})
+					} else {
+						moveNode(node.id, target.id)
+						movedToOtherNode = true
+					}
 				}
 			}
 		})
@@ -237,8 +242,8 @@ export function useDraggable(node: NodeUnion, is_child: boolean = false, ignored
 					const scale = store.viewport?.scale ?? 1
 					let x = (e.clientX - store.viewport.x) / scale - startX
 					let y = (e.clientY - store.viewport.y) / scale - startY
-					currentX = Math.max(0, x)
-					currentY = Math.max(0, y)
+					currentX = x >= 0 ? x : 0
+					currentY = y >= 0 ? y : 0
 					const snappedX = Math.round((currentX ?? 0) / gx) * gx
 					const snappedY = Math.round((currentY ?? 0) / gy) * gy
 					updatePosition(node.id, snappedX, snappedY)
